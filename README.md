@@ -22,20 +22,20 @@
     <td width="33%" valign="top">
       <h3><a href="https://github.com/mockingbird777/archlens">ArchLens</a></h3>
       <p>Turn a repository into an interactive dependency map. Find cycles, architectural hotspots, and high-coupling files without sending source code anywhere.</p>
-      <p><code>npx archlens . --html report.html</code></p>
-      <a href="https://github.com/mockingbird777/archlens/stargazers">☆ Star ArchLens</a>
+      <p><code>npx --yes github:mockingbird777/archlens . -o report.html</code></p>
+      <a href="https://mockingbird777.github.io/archlens/">Live report ↗</a> · <a href="https://github.com/mockingbird777/archlens/stargazers">☆ Star</a>
     </td>
     <td width="33%" valign="top">
       <h3><a href="https://github.com/mockingbird777/logloom">LogLoom</a></h3>
       <p>Weave noisy logs into a private, shareable investigation report with automatic parsing, redaction, pattern clustering, latency percentiles, and anomaly signals.</p>
-      <p><code>npx logloom app.log --html report.html</code></p>
-      <a href="https://github.com/mockingbird777/logloom/stargazers">☆ Star LogLoom</a>
+      <p><code>npx --yes github:mockingbird777/logloom analyze app.log --html report.html</code></p>
+      <a href="https://mockingbird777.github.io/logloom/">Live report ↗</a> · <a href="https://github.com/mockingbird777/logloom/stargazers">☆ Star</a>
     </td>
     <td width="33%" valign="top">
       <h3><a href="https://github.com/mockingbird777/specsentinel">SpecSentinel</a></h3>
       <p>Catch breaking and security-relevant OpenAPI changes before they reach production. Human, Markdown, JSON, and SARIF output make it equally useful locally and in CI.</p>
-      <p><code>npx specsentinel old.yaml new.yaml</code></p>
-      <a href="https://github.com/mockingbird777/specsentinel/stargazers">☆ Star SpecSentinel</a>
+      <p><code>npx --yes github:mockingbird777/specsentinel old.yaml new.yaml</code></p>
+      <a href="https://mockingbird777.github.io/specsentinel/">Live report ↗</a> · <a href="https://github.com/mockingbird777/specsentinel/stargazers">☆ Star</a>
     </td>
   </tr>
 </table>
@@ -51,17 +51,17 @@
 
 ```bash
 # Map dependencies and cycles in the current repository
-npx archlens . --html archlens-report.html
+npx --yes github:mockingbird777/archlens . --output archlens-report.html
 
 # Investigate a production log without uploading it
-npx logloom ./app.ndjson --html incident-report.html
+npx --yes github:mockingbird777/logloom analyze ./app.ndjson --html incident-report.html
 
 # Protect an API contract in CI
-npx specsentinel ./openapi.base.yaml ./openapi.next.yaml --format sarif
+npx --yes github:mockingbird777/specsentinel ./openapi.base.yaml ./openapi.next.yaml --format sarif
 ```
 
 Each repository includes examples, architecture notes, a security policy, contribution guidance, and a public roadmap. If a tool saves you time, a star helps more developers discover it. Bug reports and focused pull requests are very welcome.
 
 <p align="center">
-  <sub>Built in Shanghai · Open source under the MIT License</sub>
+  <sub>Local-first by design · Open source under the MIT License</sub>
 </p>
