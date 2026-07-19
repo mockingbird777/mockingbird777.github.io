@@ -1,0 +1,67 @@
+<p align="center">
+  <img src="./assets/banner.svg" alt="mockingbird777 — local-first developer tools" width="100%" />
+</p>
+
+<p align="center">
+  <strong>Small, sharp tools for understanding complex systems.</strong><br />
+  Private by default · useful in sixty seconds · built for automation
+</p>
+
+<p align="center">
+  <a href="https://github.com/mockingbird777?tab=repositories">Repositories</a>
+  ·
+  <a href="https://github.com/mockingbird777/archlens/issues">Ideas & feedback</a>
+  ·
+  <a href="https://github.com/mockingbird777/archlens/discussions">Discussions</a>
+</p>
+
+## Open-source projects
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h3><a href="https://github.com/mockingbird777/archlens">ArchLens</a></h3>
+      <p>Turn a repository into an interactive dependency map. Find cycles, architectural hotspots, and high-coupling files without sending source code anywhere.</p>
+      <p><code>npx archlens . --html report.html</code></p>
+      <a href="https://github.com/mockingbird777/archlens/stargazers">☆ Star ArchLens</a>
+    </td>
+    <td width="33%" valign="top">
+      <h3><a href="https://github.com/mockingbird777/logloom">LogLoom</a></h3>
+      <p>Weave noisy logs into a private, shareable investigation report with automatic parsing, redaction, pattern clustering, latency percentiles, and anomaly signals.</p>
+      <p><code>npx logloom app.log --html report.html</code></p>
+      <a href="https://github.com/mockingbird777/logloom/stargazers">☆ Star LogLoom</a>
+    </td>
+    <td width="33%" valign="top">
+      <h3><a href="https://github.com/mockingbird777/specsentinel">SpecSentinel</a></h3>
+      <p>Catch breaking and security-relevant OpenAPI changes before they reach production. Human, Markdown, JSON, and SARIF output make it equally useful locally and in CI.</p>
+      <p><code>npx specsentinel old.yaml new.yaml</code></p>
+      <a href="https://github.com/mockingbird777/specsentinel/stargazers">☆ Star SpecSentinel</a>
+    </td>
+  </tr>
+</table>
+
+## What I optimize for
+
+- **Local-first privacy.** Your code, logs, and API contracts stay on your machine.
+- **Fast time to value.** Every project has a useful one-command path and realistic examples.
+- **Automation without lock-in.** Stable JSON output, meaningful exit codes, and CI-ready workflows.
+- **Trustworthy internals.** Deterministic algorithms, documented trade-offs, tests, and no mystery cloud service.
+
+## The sixty-second tour
+
+```bash
+# Map dependencies and cycles in the current repository
+npx archlens . --html archlens-report.html
+
+# Investigate a production log without uploading it
+npx logloom ./app.ndjson --html incident-report.html
+
+# Protect an API contract in CI
+npx specsentinel ./openapi.base.yaml ./openapi.next.yaml --format sarif
+```
+
+Each repository includes examples, architecture notes, a security policy, contribution guidance, and a public roadmap. If a tool saves you time, a star helps more developers discover it. Bug reports and focused pull requests are very welcome.
+
+<p align="center">
+  <sub>Built in Shanghai · Open source under the MIT License</sub>
+</p>
