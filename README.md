@@ -38,6 +38,26 @@
       <a href="https://mockingbird777.github.io/specsentinel/">Live report ↗</a> · <a href="https://github.com/mockingbird777/specsentinel/stargazers">☆ Star</a>
     </td>
   </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <h3><a href="https://github.com/mockingbird777/task2tool">Task2Tool</a></h3>
+      <p>Turn a natural-language task into a ranked shortlist of local skills, prompts, MCP servers, agents, and portable catalogs—without bloating the context window.</p>
+      <p><code>npx --yes github:mockingbird777/task2tool find "review this PR" --root ./agents</code></p>
+      <a href="https://mockingbird777.github.io/task2tool/">Live catalog ↗</a> · <a href="https://github.com/mockingbird777/task2tool/stargazers">☆ Star</a>
+    </td>
+    <td width="33%" valign="top">
+      <h3><a href="https://github.com/mockingbird777/hooktripwire">HookTripwire</a></h3>
+      <p>Audit coding-agent hooks and automation before execution. Catch dangerous commands, broad permissions, secret exfiltration, and mutable dependencies offline.</p>
+      <p><code>npx --yes github:mockingbird777/hooktripwire .</code></p>
+      <a href="https://mockingbird777.github.io/hooktripwire/">Security lab ↗</a> · <a href="https://github.com/mockingbird777/hooktripwire/stargazers">☆ Star</a>
+    </td>
+    <td width="33%" valign="top">
+      <h3><a href="https://github.com/mockingbird777/spangarden">SpanGarden</a></h3>
+      <p>Grow raw AI-agent traces into critical paths, retry and loop signals, latency, tool/model usage, token totals, and opt-in local cost estimates.</p>
+      <p><code>npx --yes github:mockingbird777/spangarden --demo</code></p>
+      <a href="https://mockingbird777.github.io/spangarden/">Live trace ↗</a> · <a href="https://github.com/mockingbird777/spangarden/stargazers">☆ Star</a>
+    </td>
+  </tr>
 </table>
 
 ## What I optimize for
@@ -45,6 +65,7 @@
 - **Local-first privacy.** Your code, logs, and API contracts stay on your machine.
 - **Fast time to value.** Every project has a useful one-command path and realistic examples.
 - **Automation without lock-in.** Stable JSON output, meaningful exit codes, and CI-ready workflows.
+- **Agentic systems with guardrails.** Discover only what a task needs, inspect what automation may do, and explain what a run actually did.
 - **Trustworthy internals.** Deterministic algorithms, documented trade-offs, tests, and no mystery cloud service.
 
 ## The sixty-second tour
@@ -58,6 +79,15 @@ npx --yes github:mockingbird777/logloom analyze ./app.ndjson --html incident-rep
 
 # Protect an API contract in CI
 npx --yes github:mockingbird777/specsentinel ./openapi.base.yaml ./openapi.next.yaml --format sarif
+
+# Find the smallest useful set of agent capabilities for a task
+npx --yes github:mockingbird777/task2tool find "review a pull request" --root ./agents
+
+# Audit AI-agent hooks before they execute
+npx --yes github:mockingbird777/hooktripwire .claude .cursor .github/workflows
+
+# Investigate an agent trace locally
+npx --yes github:mockingbird777/spangarden ./trace.json --format html --output trace-report.html
 ```
 
 Each repository includes examples, architecture notes, a security policy, contribution guidance, and a public roadmap. If a tool saves you time, a star helps more developers discover it. Bug reports and focused pull requests are very welcome.
