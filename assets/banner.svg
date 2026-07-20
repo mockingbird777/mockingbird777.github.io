@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
-  <title id="title">mockingbird777 — local-first developer tools</title>
-  <desc id="desc">A dark blue banner with a stylized bird, graph lines, and the words Build clarity from complexity.</desc>
+  <title id="title">mockingbird777 — tools for AI-agent security, observability, and code intelligence</title>
+  <desc id="desc">A dark blue banner with a stylized bird, graph lines, and the words Safer AI automation. Clearer systems.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#07111f"/>
@@ -38,9 +38,10 @@
     <circle cx="118" cy="56" r="6" fill="#07111f"/>
     <path d="M171 49l31 10-30 12" fill="#fbbf24"/>
   </g>
-  <text x="326" y="137" fill="#f8fafc" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="54" font-weight="740" letter-spacing="-1.5">Build clarity from complexity.</text>
-  <text x="329" y="187" fill="#bfdbfe" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="19" letter-spacing="1.2">LOCAL-FIRST DEVELOPER TOOLS BY MOCKINGBIRD777</text>
-  <g transform="translate(329 231)" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="17" font-weight="600">
+  <text x="326" y="126" fill="#f8fafc" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="38" font-weight="740" letter-spacing="-1.1">Safer AI automation.</text>
+  <text x="326" y="174" fill="#f8fafc" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="38" font-weight="740" letter-spacing="-1.1">Clearer systems.</text>
+  <text x="329" y="216" fill="#bfdbfe" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" letter-spacing=".7">SECURITY · OBSERVABILITY · CODE INTELLIGENCE</text>
+  <g transform="translate(329 250)" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="17" font-weight="600">
     <rect width="126" height="38" rx="19" fill="#164e63"/><text x="63" y="25" text-anchor="middle" fill="#cffafe">private</text>
     <rect x="140" width="150" height="38" rx="19" fill="#312e81"/><text x="215" y="25" text-anchor="middle" fill="#e0e7ff">automation-ready</text>
     <rect x="304" width="125" height="38" rx="19" fill="#3f3f46"/><text x="366" y="25" text-anchor="middle" fill="#f4f4f5">open source</text>

@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <strong>Small, sharp tools for understanding complex systems.</strong><br />
-  Private by default · useful in sixty seconds · built for automation
+  <strong>Open-source tools for AI-agent security, observability, and code intelligence.</strong><br />
+  Local-first · useful in sixty seconds · designed for automation
 </p>
 
 <p align="center">
@@ -14,6 +14,27 @@
   ·
   <a href="https://github.com/mockingbird777/archlens/discussions">Discussions</a>
 </p>
+
+## Start here: audit the automation your coding agent can execute
+
+**[HookTripwire](https://github.com/mockingbird777/hooktripwire)** statically audits agent hooks, workflow files, permissions, and shell-backed automation without executing a scanned command or uploading your configuration.
+
+```bash
+npx --yes github:mockingbird777/hooktripwire .claude .cursor .github/workflows
+```
+
+[**Open the interactive security lab →**](https://mockingbird777.github.io/hooktripwire/) · [Read the threat model](https://github.com/mockingbird777/hooktripwire#security-model) · [☆ Star HookTripwire](https://github.com/mockingbird777/hooktripwire)
+
+## Pick the tool for the question you have
+
+| I need to… | Start with | Result |
+|---|---|---|
+| review AI-agent hooks before they run | [HookTripwire](https://github.com/mockingbird777/hooktripwire) | terminal, JSON, SARIF, or HTML security findings |
+| explain a slow or looping agent run | [SpanGarden](https://github.com/mockingbird777/spangarden) | critical paths, retries, errors, tokens, and cost |
+| understand an unfamiliar codebase | [ArchLens](https://github.com/mockingbird777/archlens) | interactive dependencies, cycles, and hotspots |
+| investigate noisy production logs locally | [LogLoom](https://github.com/mockingbird777/logloom) | redacted patterns, anomalies, and a shareable report |
+| stop breaking OpenAPI changes in CI | [SpecSentinel](https://github.com/mockingbird777/specsentinel) | human, Markdown, JSON, HTML, or SARIF contract diff |
+| find the right capability for an agent task | [Task2Tool](https://github.com/mockingbird777/task2tool) | a ranked, explainable shortlist of skills and tools |
 
 ## Open-source projects
 
