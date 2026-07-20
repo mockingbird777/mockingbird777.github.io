@@ -10,9 +10,9 @@
 <p align="center">
   <a href="https://github.com/mockingbird777?tab=repositories">Repositories</a>
   ·
-  <a href="https://github.com/mockingbird777/archlens/issues">Ideas & feedback</a>
+  <a href="https://github.com/mockingbird777/hooktripwire/issues">Ideas & feedback</a>
   ·
-  <a href="https://github.com/mockingbird777/archlens/discussions">Discussions</a>
+  <a href="https://github.com/mockingbird777/hooktripwire/discussions">Discussions</a>
 </p>
 
 ## Start here: audit the automation your coding agent can execute
