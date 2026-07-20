@@ -766,7 +766,7 @@
         .start-here,
         .chooser,
         .section-heading {
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
         }
 
         .hero {
@@ -774,6 +774,8 @@
         }
 
         .hero-panel {
+          width: 100%;
+          min-width: 0;
           max-width: 620px;
         }
 
