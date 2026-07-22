@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">mockingbird777 — local-first AI developer tools</title>
+  <desc id="desc">A dark technical card introducing six evidence-first open-source tools for safer AI automation and clearer systems.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#06101e"/>
+      <stop offset=".56" stop-color="#0d2038"/>
+      <stop offset="1" stop-color="#171a35"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#67e8f9"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#22d3ee" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#93c5fd" stroke-opacity=".055"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="1110" cy="70" r="330" fill="url(#glow)"/>
+  <circle cx="30" cy="610" r="270" fill="#7c3aed" opacity=".08"/>
+
+  <g transform="translate(70 62)">
+    <rect width="48" height="48" rx="15" fill="url(#accent)"/>
+    <text x="24" y="31" text-anchor="middle" fill="#07111f" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" font-weight="900">m7</text>
+    <text x="66" y="31" fill="#e5f4ff" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="21" font-weight="750">mockingbird777</text>
+  </g>
+
+  <text x="70" y="205" fill="#f8fafc" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="65" font-weight="790" letter-spacing="-3">Safer AI automation.</text>
+  <text x="70" y="278" fill="url(#accent)" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="65" font-weight="790" letter-spacing="-3">Clearer systems.</text>
+  <text x="74" y="326" fill="#bad0e8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="22">Six local-first open-source tools. Inspectable evidence. Explicit unknowns.</text>
+
+  <g transform="translate(70 380)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" font-weight="700">
+    <g><rect width="228" height="56" rx="14" fill="#0e3043" stroke="#67e8f9" stroke-opacity=".36"/><text x="20" y="24" fill="#67e8f9">HOOKTRIPWIRE</text><text x="20" y="43" fill="#a9bad2" font-size="12">hook → script → finding</text></g>
+    <g transform="translate(244)"><rect width="228" height="56" rx="14" fill="#17284b" stroke="#a78bfa" stroke-opacity=".35"/><text x="20" y="24" fill="#c4b5fd">SPANGARDEN</text><text x="20" y="43" fill="#a9bad2" font-size="12">retry recovery evidence</text></g>
+    <g transform="translate(488)"><rect width="228" height="56" rx="14" fill="#0e3043" stroke="#67e8f9" stroke-opacity=".28"/><text x="20" y="24" fill="#67e8f9">ARCHLENS</text><text x="20" y="43" fill="#a9bad2" font-size="12">reverse change impact</text></g>
+    <g transform="translate(0 72)"><rect width="228" height="56" rx="14" fill="#17284b" stroke="#a78bfa" stroke-opacity=".3"/><text x="20" y="24" fill="#c4b5fd">LOGLOOM</text><text x="20" y="43" fill="#a9bad2" font-size="12">failure precursor signals</text></g>
+    <g transform="translate(244 72)"><rect width="228" height="56" rx="14" fill="#0e3043" stroke="#67e8f9" stroke-opacity=".28"/><text x="20" y="24" fill="#67e8f9">SPECSENTINEL</text><text x="20" y="43" fill="#a9bad2" font-size="12">access broadening diffs</text></g>
+    <g transform="translate(488 72)"><rect width="228" height="56" rx="14" fill="#17284b" stroke="#a78bfa" stroke-opacity=".3"/><text x="20" y="24" fill="#c4b5fd">TASK2TOOL</text><text x="20" y="43" fill="#a9bad2" font-size="12">capability composition</text></g>
+  </g>
+
+  <g transform="translate(858 205)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 60 122 0l98 70-48 112-118-8Z" fill="none" stroke="url(#accent)" stroke-width="3" opacity=".7"/>
+    <path d="m22 60 150 122M122 0l50 182M220 70 54 174" fill="none" stroke="#93c5fd" stroke-opacity=".28" stroke-width="2"/>
+    <g fill="#07111f" stroke="#dffcff" stroke-width="5">
+      <circle cx="22" cy="60" r="12"/><circle cx="122" cy="0" r="12"/><circle cx="220" cy="70" r="12"/><circle cx="172" cy="182" r="12"/><circle cx="54" cy="174" r="12"/>
+    </g>
+    <circle cx="122" cy="88" r="28" fill="url(#accent)"/>
+    <path d="M109 88l9 9 18-21" fill="none" stroke="#07111f" stroke-width="7"/>
+  </g>
+
+  <text x="70" y="584" fill="#7f93ad" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" letter-spacing="1.6">LOCAL-FIRST · AUTOMATION-READY · MIT LICENSED</text>
+</svg>

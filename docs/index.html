@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Open-source, local-first developer tools for AI-agent security, observability, API safety, code intelligence, logs, and capability discovery."
+      content="Open-source tools for AI-agent hook security, trace recovery evidence, repository change impact, private log investigation, OpenAPI access control, and capability composition."
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#07111f" />
@@ -24,18 +24,44 @@
     <meta property="og:title" content="Safer AI automation. Clearer systems." />
     <meta
       property="og:description"
-      content="Six local-first, open-source tools for agent security, observability, and code intelligence."
+      content="Six local-first tools with evidence-first security, observability, and code-intelligence workflows."
     />
     <meta property="og:url" content="https://mockingbird777.github.io/" />
+    <meta property="og:image" content="https://mockingbird777.github.io/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="mockingbird777 local-first developer tools" />
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Safer AI automation. Clearer systems." />
     <meta
       name="twitter:description"
-      content="Six local-first, open-source tools for agent security, observability, and code intelligence."
+      content="Six local-first tools with evidence-first security, observability, and code-intelligence workflows."
     />
+    <meta name="twitter:image" content="https://mockingbird777.github.io/social-preview.png" />
 
-    <title>mockingbird777 — Local-first tools for safer AI automation</title>
+    <title>mockingbird777 — Local-first AI developer tools</title>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "mockingbird777 — Local-first AI developer tools",
+        "url": "https://mockingbird777.github.io/",
+        "description": "Open-source tools for AI-agent security, observability, API governance, code intelligence, log investigation, and capability composition.",
+        "mainEntity": {
+          "@type": "ItemList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "url": "https://github.com/mockingbird777/hooktripwire", "name": "HookTripwire" },
+            { "@type": "ListItem", "position": 2, "url": "https://github.com/mockingbird777/spangarden", "name": "SpanGarden" },
+            { "@type": "ListItem", "position": 3, "url": "https://github.com/mockingbird777/archlens", "name": "ArchLens" },
+            { "@type": "ListItem", "position": 4, "url": "https://github.com/mockingbird777/logloom", "name": "LogLoom" },
+            { "@type": "ListItem", "position": 5, "url": "https://github.com/mockingbird777/specsentinel", "name": "SpecSentinel" },
+            { "@type": "ListItem", "position": 6, "url": "https://github.com/mockingbird777/task2tool", "name": "Task2Tool" }
+          ]
+        }
+      }
+    </script>
 
     <style>
       :root {
@@ -382,13 +408,13 @@
 
       .command {
         display: block;
-        overflow-x: auto;
         margin-bottom: 26px;
         color: #dffcff;
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 0.84rem;
         line-height: 1.7;
-        white-space: nowrap;
+        overflow-wrap: anywhere;
+        white-space: normal;
       }
 
       .command::before {
@@ -890,7 +916,7 @@
           <p class="eyebrow">Local-first developer tools</p>
           <h1 id="hero-title">Safer AI automation.<span>Clearer systems.</span></h1>
           <p class="hero-copy">
-            Six focused open-source tools for AI-agent security, observability, and code intelligence—designed to produce a useful answer quickly without sending analyzed code, logs, traces, or API contracts to a hosted backend.
+            Six focused open-source tools for AI-agent security, observability, and code intelligence. Each turns a difficult question into inspectable evidence without uploading analyzed code, logs, traces, or API contracts to a hosted backend.
           </p>
           <div class="actions">
             <a class="button button-primary" href="https://github.com/mockingbird777/hooktripwire">Start with HookTripwire ↗</a>
@@ -910,10 +936,10 @@
               <span class="terminal-label">hooktripwire · static audit</span>
             </div>
             <div class="terminal-body">
-              <code class="command">npx --yes github:mockingbird777/hooktripwire#v0.2.0 .claude .cursor .github/workflows</code>
+              <code class="command">npx --yes github:mockingbird777/hooktripwire#v0.3.0 .claude .cursor .github/workflows --map-hooks</code>
               <p class="audit-label">Audit surface</p>
               <ul class="audit-list">
-                <li><span>Coding-agent hooks</span><span>STATIC</span></li>
+                <li><span>Hook config → local script graph</span><span>STATIC</span></li>
                 <li><span>Workflow permissions</span><span>OFFLINE</span></li>
                 <li><span>Shell-backed automation</span><span>NO EXEC</span></li>
                 <li><span>Mutable dependencies</span><span>TRACEABLE</span></li>
@@ -929,7 +955,7 @@
             <span class="flag">START HERE · AGENT SECURITY</span>
             <h3 id="start-title">HookTripwire</h3>
             <p>
-              Audit coding-agent hooks and automation before execution. Catch dangerous commands, broad permissions, secret exfiltration, and mutable dependencies without running scanned code.
+              Audit coding-agent hooks before execution, then trace statically provable local references from configuration to scripts and findings with HookGraph—without running scanned code.
             </p>
             <div class="actions">
               <a class="button button-primary" href="https://mockingbird777.github.io/hooktripwire/">Open security lab ↗</a>
@@ -944,7 +970,7 @@
             </div>
             <div class="detail-row">
               <dt>Reports</dt>
-              <dd>Terminal, JSON, SARIF, or standalone HTML</dd>
+              <dd>Terminal, JSON, SARIF, standalone HTML, and bounded HookGraph evidence</dd>
             </div>
             <div class="detail-row">
               <dt>Trust model</dt>
@@ -979,7 +1005,7 @@
           <article class="chooser-result" aria-live="polite" aria-atomic="true">
             <span class="recommendation-label">Recommended tool</span>
             <h3 id="recommendation-name">HookTripwire</h3>
-            <p id="recommendation-copy">Statically audit agent hooks, workflows, permissions, and shell-backed automation before anything executes.</p>
+            <p id="recommendation-copy">Map statically provable local hook references from configuration to scripts and findings before anything executes.</p>
             <div class="actions">
               <a class="button button-primary" id="recommendation-demo" href="https://mockingbird777.github.io/hooktripwire/">Open live demo ↗</a>
               <a class="button button-secondary" id="recommendation-repo" href="https://github.com/mockingbird777/hooktripwire">View on GitHub</a>
@@ -997,8 +1023,8 @@
         <div class="project-grid">
           <article class="project-card" id="project-hooktripwire">
             <div class="project-index">01 <span>AGENT SECURITY</span></div>
-            <h3>HookTripwire <span class="version">v0.2.0</span></h3>
-            <p class="project-value">Audit agent hooks, workflow permissions, and shell automation before execution.</p>
+            <h3>HookTripwire <span class="version">v0.3.0</span></h3>
+            <p class="project-value">HookGraph maps hook configuration to local scripts and security findings—statically, with explicit unknowns.</p>
             <div class="card-links">
               <a href="https://github.com/mockingbird777/hooktripwire">Repository</a>
               <a href="https://mockingbird777.github.io/hooktripwire/">Demo ↗</a>
@@ -1008,8 +1034,8 @@
 
           <article class="project-card" id="project-spangarden">
             <div class="project-index">02 <span>OBSERVABILITY</span></div>
-            <h3>SpanGarden <span class="version">v0.1.1</span></h3>
-            <p class="project-value">Turn AI-agent traces into critical paths, retry signals, latency, token, and cost insight.</p>
+            <h3>SpanGarden <span class="version">v0.2.0</span></h3>
+            <p class="project-value">Recovery Ledger records high-confidence retry recovery evidence with failed attempts, timing, tokens, and local cost estimates.</p>
             <div class="card-links">
               <a href="https://github.com/mockingbird777/spangarden">Repository</a>
               <a href="https://mockingbird777.github.io/spangarden/">Demo ↗</a>
@@ -1019,8 +1045,8 @@
 
           <article class="project-card" id="project-archlens">
             <div class="project-index">03 <span>CODE INTELLIGENCE</span></div>
-            <h3>ArchLens <span class="version">v0.2.0</span></h3>
-            <p class="project-value">Map repository dependencies, cycles, hotspots, and high-coupling files locally.</p>
+            <h3>ArchLens <span class="version">v0.3.0</span></h3>
+            <p class="project-value">Trace reverse change impact with deterministic shortest witnesses and explicit output safety limits.</p>
             <div class="card-links">
               <a href="https://github.com/mockingbird777/archlens">Repository</a>
               <a href="https://mockingbird777.github.io/archlens/">Demo ↗</a>
@@ -1030,8 +1056,8 @@
 
           <article class="project-card" id="project-logloom">
             <div class="project-index">04 <span>LOG ANALYSIS</span></div>
-            <h3>LogLoom <span class="version">v0.2.0</span></h3>
-            <p class="project-value">Turn noisy logs into a redacted, clustered, shareable investigation report.</p>
+            <h3>LogLoom <span class="version">v0.3.0</span></h3>
+            <p class="project-value">Surface candidate failure precursors from redacted service-local event sequences, with support, lift, and timing.</p>
             <div class="card-links">
               <a href="https://github.com/mockingbird777/logloom">Repository</a>
               <a href="https://mockingbird777.github.io/logloom/">Demo ↗</a>
@@ -1041,8 +1067,8 @@
 
           <article class="project-card" id="project-specsentinel">
             <div class="project-index">05 <span>API SAFETY</span></div>
-            <h3>SpecSentinel <span class="version">v0.2.0</span></h3>
-            <p class="project-value">Catch breaking and security-relevant OpenAPI changes locally or in CI.</p>
+            <h3>SpecSentinel <span class="version">v0.3.0</span></h3>
+            <p class="project-value">Detect declared API access broadening: anonymous alternatives, removed OAuth scopes, and weaker security choices.</p>
             <div class="card-links">
               <a href="https://github.com/mockingbird777/specsentinel">Repository</a>
               <a href="https://mockingbird777.github.io/specsentinel/">Demo ↗</a>
@@ -1052,8 +1078,8 @@
 
           <article class="project-card" id="project-task2tool">
             <div class="project-index">06 <span>CAPABILITY ROUTING</span></div>
-            <h3>Task2Tool <span class="version">v0.2.0</span></h3>
-            <p class="project-value">Rank the smallest useful set of skills and tools for a natural-language task.</p>
+            <h3>Task2Tool <span class="version">v0.3.0</span></h3>
+            <p class="project-value">Compose complementary capabilities by marginal lexical coverage and disclose exactly what remains uncovered.</p>
             <div class="card-links">
               <a href="https://github.com/mockingbird777/task2tool">Repository</a>
               <a href="https://mockingbird777.github.io/task2tool/">Demo ↗</a>
@@ -1065,7 +1091,7 @@
         <div class="principles" aria-label="Collection principles">
           <div class="principle">
             <strong>Local-first privacy</strong>
-            <p>Your code, logs, traces, and API contracts stay on your machine.</p>
+            <p>Analyzed code, logs, traces, and API contracts are not uploaded to a hosted backend.</p>
           </div>
           <div class="principle">
             <strong>Automation-ready</strong>
@@ -1093,37 +1119,37 @@
         const tools = Object.freeze({
           hooktripwire: {
             name: "HookTripwire",
-            copy: "Statically audit agent hooks, workflows, permissions, and shell-backed automation before anything executes.",
+            copy: "Map statically provable local hook references from configuration to scripts and findings before anything executes.",
             demo: "https://mockingbird777.github.io/hooktripwire/",
             repo: "https://github.com/mockingbird777/hooktripwire"
           },
           spangarden: {
             name: "SpanGarden",
-            copy: "Explain critical paths, retries, loops, errors, latency, tokens, and opt-in local cost from AI-agent traces.",
+            copy: "Build a high-confidence Recovery Ledger with auditable failed attempts, timing, tokens, and opt-in local cost evidence.",
             demo: "https://mockingbird777.github.io/spangarden/",
             repo: "https://github.com/mockingbird777/spangarden"
           },
           archlens: {
             name: "ArchLens",
-            copy: "Turn a repository into an interactive dependency map and surface cycles, hotspots, and high-coupling files.",
+            copy: "Trace reverse change impact from edited files to affected importers with deterministic shortest witness paths.",
             demo: "https://mockingbird777.github.io/archlens/",
             repo: "https://github.com/mockingbird777/archlens"
           },
           logloom: {
             name: "LogLoom",
-            copy: "Parse, redact, cluster, and summarize noisy logs into a private investigation report you can share safely.",
+            copy: "Surface candidate failure precursors from redacted, service-local sequences with support, lift, and median timing.",
             demo: "https://mockingbird777.github.io/logloom/",
             repo: "https://github.com/mockingbird777/logloom"
           },
           specsentinel: {
             name: "SpecSentinel",
-            copy: "Detect breaking and security-relevant OpenAPI changes with human, Markdown, JSON, HTML, or SARIF output.",
+            copy: "Detect breaking changes and declared access broadening, including anonymous alternatives and removed OAuth scopes.",
             demo: "https://mockingbird777.github.io/specsentinel/",
             repo: "https://github.com/mockingbird777/specsentinel"
           },
           task2tool: {
             name: "Task2Tool",
-            copy: "Turn a natural-language task into a ranked, explainable shortlist of local skills, tools, and agent capabilities.",
+            copy: "Compose complementary capabilities by marginal lexical coverage and show exactly which task terms remain uncovered.",
             demo: "https://mockingbird777.github.io/task2tool/",
             repo: "https://github.com/mockingbird777/task2tool"
           }
