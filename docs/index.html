@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Open-source tools for AI-agent hook security, trace recovery evidence, repository change impact, private log investigation, OpenAPI access control, and capability composition."
+      content="Explore six open-source tools for AI agent hooks and traces, code dependencies, logs, OpenAPI and MCP. Try a browser example or run a CLI locally."
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#07111f" />
@@ -21,10 +21,10 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="mockingbird777" />
-    <meta property="og:title" content="Safer AI automation. Clearer systems." />
+    <meta property="og:title" content="Local tools for code review and AI agent debugging" />
     <meta
       property="og:description"
-      content="Six local-first tools with evidence-first security, observability, and code-intelligence workflows."
+      content="Try six open-source tools for AI hooks, agent traces, code dependencies, logs, OpenAPI and MCP discovery."
     />
     <meta property="og:url" content="https://mockingbird777.github.io/" />
     <meta property="og:image" content="https://mockingbird777.github.io/social-preview.png" />
@@ -33,22 +33,22 @@
     <meta property="og:image:alt" content="mockingbird777 local-first developer tools" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Safer AI automation. Clearer systems." />
+    <meta name="twitter:title" content="Local tools for code review and AI agent debugging" />
     <meta
       name="twitter:description"
-      content="Six local-first tools with evidence-first security, observability, and code-intelligence workflows."
+      content="Try six open-source tools for AI hooks, agent traces, code dependencies, logs, OpenAPI and MCP discovery."
     />
     <meta name="twitter:image" content="https://mockingbird777.github.io/social-preview.png" />
 
-    <title>mockingbird777 — Local-first AI developer tools</title>
+    <title>Local developer tools for code review and AI agents · mockingbird777</title>
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "mockingbird777 — Local-first AI developer tools",
+        "name": "Local developer tools for code review and AI agents · mockingbird777",
         "url": "https://mockingbird777.github.io/",
-        "description": "Open-source tools for AI-agent security, observability, API governance, code intelligence, log investigation, and capability composition.",
+        "description": "Explore six open-source tools for AI agent hooks and traces, code dependencies, logs, OpenAPI and MCP. Try a browser example or run a CLI locally.",
         "mainEntity": {
           "@type": "ItemList",
           "itemListElement": [
@@ -66,1112 +66,427 @@
     <style>
       :root {
         color-scheme: dark;
-        --ink: #f8fafc;
-        --muted: #a9bad2;
-        --muted-strong: #c9d7e8;
-        --surface: #0c192b;
-        --surface-strong: #10223b;
-        --line: rgba(148, 163, 184, 0.2);
-        --line-strong: rgba(103, 232, 249, 0.36);
-        --cyan: #67e8f9;
-        --cyan-strong: #22d3ee;
-        --violet: #a78bfa;
-        --amber: #fbbf24;
-        --page: min(1160px, calc(100% - 40px));
-        --radius-lg: 28px;
-        --radius-md: 18px;
-        --shadow: 0 28px 80px rgba(0, 0, 0, 0.3);
+        --ink: #f1f6fa;
+        --muted: #adbdcc;
+        --mint: #7be8ca;
+        --line: #2a394b;
+        --paper: #0e1b2b;
+        --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
       }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
+      * { box-sizing: border-box; }
+      html { scroll-padding-top: 1.2rem; }
+      html[lang="en"] [lang="zh-CN"], html[lang="zh-CN"] [lang="en"], [hidden] { display: none !important; }
       body {
-        min-width: 320px;
-        margin: 0;
-        color: var(--ink);
-        background:
-          radial-gradient(circle at 82% -4%, rgba(124, 58, 237, 0.2), transparent 31rem),
-          radial-gradient(circle at -8% 28%, rgba(8, 145, 178, 0.14), transparent 34rem),
-          #07111f;
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        line-height: 1.6;
-        text-rendering: optimizeLegibility;
-      }
-
-      body::before {
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        background-image:
-          linear-gradient(rgba(147, 197, 253, 0.035) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(147, 197, 253, 0.035) 1px, transparent 1px);
-        background-size: 42px 42px;
-        content: "";
-        pointer-events: none;
-      }
-
-      a {
-        color: inherit;
-        text-decoration-thickness: 1px;
-        text-underline-offset: 0.22em;
-      }
-
-      a:hover {
-        text-decoration-color: var(--cyan);
-      }
-
-      button,
-      select {
-        font: inherit;
-      }
-
-      :focus-visible {
-        outline: 3px solid var(--amber);
-        outline-offset: 4px;
-      }
-
-      .skip-link {
-        position: fixed;
-        top: 12px;
-        left: 12px;
-        z-index: 20;
-        padding: 10px 14px;
-        color: #07111f;
-        background: var(--amber);
-        border-radius: 10px;
-        font-weight: 800;
-        transform: translateY(-160%);
-      }
-
-      .skip-link:focus {
-        transform: translateY(0);
-      }
-
-      .site-header {
-        width: var(--page);
-        margin: 0 auto;
-        padding: 22px 0;
-      }
-
-      .nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 24px;
-      }
-
-      .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 11px;
-        font-weight: 780;
-        letter-spacing: -0.02em;
-        text-decoration: none;
-      }
-
-      .brand-mark {
-        display: grid;
-        width: 38px;
-        height: 38px;
-        place-items: center;
-        color: #07111f;
-        background: linear-gradient(135deg, var(--cyan), var(--violet));
-        border-radius: 12px 12px 12px 5px;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.78rem;
-        font-weight: 900;
-      }
-
-      .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 22px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .nav-links a {
-        color: var(--muted-strong);
-        font-size: 0.94rem;
-        font-weight: 650;
-        text-decoration: none;
-      }
-
-      .nav-links a:hover {
-        color: var(--cyan);
-      }
-
-      main {
-        overflow: hidden;
-      }
-
-      .shell {
-        width: var(--page);
-        margin: 0 auto;
-      }
-
-      .hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
-        gap: clamp(42px, 6vw, 84px);
-        align-items: center;
-        min-height: 640px;
-        padding: 76px 0 92px;
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        margin: 0 0 19px;
-        color: var(--cyan);
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.78rem;
-        font-weight: 760;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-
-      .eyebrow::before {
-        width: 28px;
-        height: 1px;
-        background: currentColor;
-        content: "";
-      }
-
-      h1,
-      h2,
-      h3,
-      p {
-        margin-top: 0;
-      }
-
-      h1 {
-        max-width: 760px;
-        margin-bottom: 24px;
-        font-size: clamp(3.2rem, 7vw, 6.7rem);
-        line-height: 0.96;
-        letter-spacing: -0.067em;
-      }
-
-      h1 span {
-        display: block;
-        color: transparent;
-        background: linear-gradient(100deg, var(--cyan) 2%, #c4b5fd 75%);
-        background-clip: text;
-        -webkit-background-clip: text;
-      }
-
-      .hero-copy {
-        max-width: 680px;
-        margin-bottom: 30px;
-        color: var(--muted-strong);
-        font-size: clamp(1.05rem, 1.5vw, 1.22rem);
-      }
-
-      .actions,
-      .card-links,
-      .trust-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 12px;
-      }
-
-      .button {
-        display: inline-flex;
-        min-height: 46px;
-        align-items: center;
-        justify-content: center;
-        padding: 11px 18px;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        font-size: 0.93rem;
-        font-weight: 760;
-        text-decoration: none;
-      }
-
-      .button-primary {
-        color: #06111d;
-        background: linear-gradient(135deg, var(--cyan), #93c5fd);
-        border-color: transparent;
-        box-shadow: 0 12px 35px rgba(34, 211, 238, 0.17);
-      }
-
-      .button-secondary {
-        color: var(--ink);
-        background: rgba(15, 35, 59, 0.64);
-      }
-
-      .trust-row {
-        gap: 18px;
-        margin: 27px 0 0;
-        padding: 0;
-        color: var(--muted);
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.76rem;
-        list-style: none;
-      }
-
-      .trust-row li {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .trust-row li::before {
-        width: 6px;
-        height: 6px;
-        background: var(--cyan);
-        border-radius: 50%;
-        box-shadow: 0 0 14px rgba(103, 232, 249, 0.72);
-        content: "";
-      }
-
-      .hero-panel {
-        position: relative;
-        padding: 1px;
-        background: linear-gradient(145deg, rgba(103, 232, 249, 0.62), rgba(167, 139, 250, 0.18), rgba(148, 163, 184, 0.08));
-        border-radius: var(--radius-lg);
-        box-shadow: var(--shadow);
-      }
-
-      .hero-panel::before {
-        position: absolute;
-        top: -40px;
-        right: -44px;
-        z-index: -1;
-        width: 180px;
-        height: 180px;
-        background: rgba(124, 58, 237, 0.18);
-        border-radius: 50%;
-        filter: blur(38px);
-        content: "";
-      }
-
-      .terminal {
-        overflow: hidden;
-        background: rgba(7, 17, 31, 0.96);
-        border-radius: calc(var(--radius-lg) - 1px);
-      }
-
-      .terminal-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 16px 18px;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .terminal-dots {
-        display: inline-flex;
-        gap: 7px;
-      }
-
-      .terminal-dots i {
-        width: 9px;
-        height: 9px;
-        background: #334155;
-        border-radius: 50%;
-      }
-
-      .terminal-dots i:first-child {
-        background: #fb7185;
-      }
-
-      .terminal-dots i:nth-child(2) {
-        background: var(--amber);
-      }
-
-      .terminal-dots i:last-child {
-        background: #4ade80;
-      }
-
-      .terminal-label {
-        color: #7990ae;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.72rem;
-      }
-
-      .terminal-body {
-        padding: 25px 22px 27px;
-      }
-
-      .command {
-        display: block;
-        margin-bottom: 26px;
-        color: #dffcff;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.84rem;
-        line-height: 1.7;
-        overflow-wrap: anywhere;
-        white-space: normal;
-      }
-
-      .command::before {
-        margin-right: 10px;
-        color: var(--cyan);
-        content: "$";
-      }
-
-      .audit-label {
-        margin-bottom: 10px;
-        color: #7990ae;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.7rem;
-        letter-spacing: 0.11em;
-        text-transform: uppercase;
-      }
-
-      .audit-list {
-        display: grid;
-        gap: 9px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .audit-list li {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 18px;
-        padding: 10px 12px;
-        color: var(--muted-strong);
-        background: rgba(16, 34, 59, 0.72);
-        border: 1px solid rgba(148, 163, 184, 0.13);
-        border-radius: 10px;
-        font-size: 0.83rem;
-      }
-
-      .audit-list span:last-child {
-        color: var(--cyan);
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.7rem;
-      }
-
-      .section {
-        padding: 98px 0;
-      }
-
-      .section-heading {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(280px, 0.55fr);
-        gap: 34px;
-        align-items: end;
-        margin-bottom: 42px;
-      }
-
-      .section-heading h2 {
-        max-width: 760px;
-        margin-bottom: 0;
-        font-size: clamp(2.15rem, 5vw, 4.4rem);
-        line-height: 1.03;
-        letter-spacing: -0.052em;
-      }
-
-      .section-heading p {
-        margin-bottom: 4px;
-        color: var(--muted);
-      }
-
-      .start-here {
-        position: relative;
-        display: grid;
-        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-        gap: 40px;
-        padding: clamp(28px, 5vw, 62px);
-        overflow: hidden;
-        background:
-          linear-gradient(135deg, rgba(8, 145, 178, 0.12), transparent 42%),
-          rgba(12, 25, 43, 0.78);
-        border: 1px solid var(--line-strong);
-        border-radius: var(--radius-lg);
-      }
-
-      .start-here::after {
-        position: absolute;
-        right: -100px;
-        bottom: -170px;
-        width: 390px;
-        height: 390px;
-        background: rgba(167, 139, 250, 0.08);
-        border-radius: 50%;
-        content: "";
-      }
-
-      .start-copy,
-      .start-details {
-        position: relative;
-        z-index: 1;
-      }
-
-      .flag {
-        display: inline-block;
-        margin-bottom: 18px;
-        padding: 5px 9px;
-        color: var(--cyan);
-        background: rgba(8, 145, 178, 0.12);
-        border: 1px solid rgba(103, 232, 249, 0.25);
-        border-radius: 7px;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.68rem;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-      }
-
-      .start-here h3 {
-        margin-bottom: 16px;
-        font-size: clamp(2rem, 4vw, 3.65rem);
-        line-height: 1;
-        letter-spacing: -0.05em;
-      }
-
-      .start-here p {
-        color: var(--muted-strong);
-      }
-
-      .start-details {
-        display: grid;
-        align-content: center;
-        gap: 12px;
-        margin: 0;
-      }
-
-      .detail-row {
-        display: grid;
-        grid-template-columns: 126px 1fr;
-        gap: 18px;
-        padding: 14px 0;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .detail-row:last-child {
-        border-bottom: 0;
-      }
-
-      .detail-row dt {
-        color: #8195af;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.72rem;
-        font-weight: 760;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .detail-row dd {
-        margin: 0;
-        color: var(--muted-strong);
-        font-size: 0.9rem;
-      }
-
-      .chooser {
-        display: grid;
-        grid-template-columns: minmax(270px, 0.74fr) minmax(0, 1.26fr);
-        gap: 30px;
-        align-items: stretch;
-      }
-
-      .chooser-control,
-      .chooser-result {
-        padding: clamp(24px, 4vw, 38px);
-        background: rgba(12, 25, 43, 0.72);
-        border: 1px solid var(--line);
-        border-radius: var(--radius-md);
-      }
-
-      .chooser-control label {
-        display: block;
-        margin-bottom: 13px;
-        color: var(--muted-strong);
-        font-weight: 750;
-      }
-
-      .chooser-control p {
-        margin-bottom: 24px;
-        color: var(--muted);
-      }
-
-      .chooser-control select {
-        width: 100%;
-        min-height: 50px;
-        padding: 10px 42px 10px 14px;
-        color: var(--ink);
-        background: #10223b;
-        border: 1px solid rgba(148, 163, 184, 0.34);
-        border-radius: 11px;
-      }
-
-      .chooser-result {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        overflow: hidden;
-        border-color: var(--line-strong);
-      }
-
-      .chooser-result::before {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 4px;
-        height: 100%;
-        background: linear-gradient(var(--cyan), var(--violet));
-        content: "";
-      }
-
-      .recommendation-label {
-        margin-bottom: 10px;
-        color: var(--cyan);
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.7rem;
-        font-weight: 780;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-
-      .chooser-result h3 {
-        margin-bottom: 10px;
-        font-size: clamp(1.75rem, 3vw, 2.65rem);
-        letter-spacing: -0.04em;
-      }
-
-      .chooser-result p {
-        max-width: 720px;
-        margin-bottom: 22px;
-        color: var(--muted-strong);
-      }
-
-      .project-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
-      }
-
-      .project-card {
-        position: relative;
-        display: flex;
-        min-height: 320px;
-        flex-direction: column;
-        padding: 27px;
-        background: rgba(12, 25, 43, 0.72);
-        border: 1px solid var(--line);
-        border-radius: var(--radius-md);
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
-      }
-
-      .project-card:first-child {
-        background:
-          linear-gradient(145deg, rgba(8, 145, 178, 0.11), transparent 55%),
-          rgba(12, 25, 43, 0.82);
-        border-color: var(--line-strong);
-      }
-
-      .project-index {
-        margin-bottom: 48px;
-        color: #64748b;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.7rem;
-        letter-spacing: 0.1em;
-      }
-
-      .project-index span {
-        float: right;
-        color: var(--cyan);
-      }
-
-      .project-card h3 {
-        margin-bottom: 9px;
-        font-size: 1.55rem;
-        letter-spacing: -0.035em;
-      }
-
-      .version {
-        margin-left: 5px;
-        color: #7f93ad;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.65rem;
-        font-weight: 600;
-        letter-spacing: 0;
-        vertical-align: middle;
-      }
-
-      .project-value {
-        margin-bottom: 24px;
-        color: var(--muted-strong);
-        font-size: 0.93rem;
-      }
-
-      .project-card .card-links {
-        gap: 14px;
-        margin-top: auto;
-      }
-
-      .card-links a {
-        color: var(--muted);
-        font-size: 0.8rem;
-        font-weight: 700;
-      }
-
-      .card-links a:first-child {
-        color: var(--cyan);
-      }
-
-      .principles {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 24px;
-        padding: 34px 0 4px;
-        border-top: 1px solid var(--line);
-      }
-
-      .principle strong {
-        display: block;
-        margin-bottom: 8px;
-        color: var(--ink);
-        font-size: 0.94rem;
-      }
-
-      .principle p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.88rem;
-      }
-
-      .site-footer {
-        width: var(--page);
-        margin: 0 auto;
-        padding: 36px 0 54px;
-        color: #7f93ad;
-        border-top: 1px solid var(--line);
-        font-size: 0.8rem;
-      }
-
-      .footer-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 24px;
-      }
-
-      .site-footer p {
-        margin: 0;
-      }
-
-      .site-footer a {
-        color: var(--muted-strong);
-      }
-
-      @media (hover: hover) and (pointer: fine) {
-        .button,
-        .project-card {
-          transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
-        }
-
-        .button:hover,
-        .project-card:hover {
-          transform: translateY(-3px);
-        }
-
-        .project-card:hover {
-          border-color: rgba(103, 232, 249, 0.34);
-        }
-      }
-
-      @media (max-width: 900px) {
-        .hero,
-        .start-here,
-        .chooser,
-        .section-heading {
-          grid-template-columns: minmax(0, 1fr);
-        }
-
-        .hero {
-          padding-top: 58px;
-        }
-
-        .hero-panel {
-          width: 100%;
-          min-width: 0;
-          max-width: 620px;
-        }
-
-        .project-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .section-heading p {
-          max-width: 650px;
-        }
-      }
-
-      @media (max-width: 620px) {
-        :root {
-          --page: min(100% - 28px, 1160px);
-        }
-
-        .site-header {
-          padding-top: 15px;
-        }
-
-        .nav-links li:not(:last-child) {
-          display: none;
-        }
-
-        .nav-links a {
-          font-size: 0.86rem;
-        }
-
-        .hero {
-          min-height: auto;
-          padding: 50px 0 70px;
-        }
-
-        h1 {
-          font-size: clamp(2.85rem, 16vw, 4.7rem);
-        }
-
-        .section {
-          padding: 72px 0;
-        }
-
-        .start-here,
-        .chooser-control,
-        .chooser-result,
-        .project-card {
-          padding: 23px;
-        }
-
-        .detail-row {
-          grid-template-columns: 1fr;
-          gap: 5px;
-        }
-
-        .project-grid,
-        .principles {
-          grid-template-columns: 1fr;
-        }
-
-        .project-card {
-          min-height: 275px;
-        }
-
-        .project-index {
-          margin-bottom: 34px;
-        }
-
-        .footer-row {
-          align-items: flex-start;
-          flex-direction: column;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-
-        *,
-        *::before,
-        *::after {
-          scroll-behavior: auto !important;
-          transition-duration: 0.01ms !important;
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-        }
-      }
+        margin: 0; color: var(--ink); background: radial-gradient(ellipse 65% 32rem at 75% 0, #15344780, transparent), #07111f;
+        font: 1rem/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      header, main, footer { width: min(1100px, 91%); margin: auto; }
+      header, footer, .row, .brand, .actions, nav, .two { display: flex; align-items: center; gap: 1rem; }
+      header, footer, .row { justify-content: space-between; }
+      header, footer { padding-block: 1.25rem; }
+      header { border-bottom: 1px solid var(--line); }
+      nav, footer { font-size: .9rem; }
+      footer { color: var(--muted); border-top: 1px solid var(--line); padding-bottom: 2rem; flex-wrap: wrap; }
+      a { text-underline-offset: .22em; color: inherit; text-decoration-color: #50657d; }
+      a:hover { color: var(--mint); text-decoration-color: currentColor; }
+      button { font: inherit; color: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid #ffd476; outline-offset: 4px; }
+      .skip { position: absolute; top: -10rem; left: 1rem; padding: .5rem; background: #081320; }
+      .skip:focus { top: 1.2rem; }
+      .brand { gap: .65rem; font-weight: 720; letter-spacing: -.02em; text-decoration: none; }
+      .mark { font: bold 1rem var(--mono); color: #0b1924; background: var(--mint); padding: .5rem; border-radius: 10px 10px 10px 2px; }
+      .pill { border: 1px solid #415366; background: transparent; font-weight: 600; font-size: .87rem; border-radius: .6rem; padding: .5rem .85rem; }
+      .pill:hover, .go:hover { border-color: var(--mint); color: var(--mint); background: #192c39; }
+      h1, h2, h3, p { margin: 0; }
+      h1, h2, h3 { line-height: 1.13; text-wrap: balance; }
+      h1 { font-size: clamp(2.2rem,5vw,3.85rem); letter-spacing: -.052em; font-weight: 710; }
+      h2 { font-size: clamp(1.7rem,3.1vw,2.35rem); letter-spacing: -.036em; }
+      h3 { font-size: 1.15rem; }
+      :lang(zh-CN) { letter-spacing: normal; }
+      .intro { padding: clamp(2.2rem,5vw,4rem) 0 2.2rem; }
+      .intro p { margin-top: .9rem; color: var(--muted); font-size: clamp(1rem,1.5vw,1.14rem); }
+      .accent, .eyebrow, .icon { color: var(--mint); }
+      .eyebrow { font: 600 .78rem/1.5 var(--mono); letter-spacing: .085em; text-transform: uppercase; }
+      #choose { display: grid; grid-template-columns: minmax(260px, .9fr) minmax(0, 2fr); gap: 1.2rem; align-items: start; }
+      .tasks { display: grid; gap: .52rem; }
+      .task { display: flex; align-items: center; text-align: left; gap: .9rem; padding: .85rem 1rem; background: #0d1929; border: 1px solid var(--line); border-radius: .9rem; font-weight: 640; }
+      .task small { display: block; color: var(--muted); font: .78rem/1.5 var(--mono); margin-top: .17rem; }
+      .task svg { flex-shrink: 0; color: #a5b6cf; }
+      .task:hover { background: #132437; border-color: #526a86; }
+      .task[aria-pressed="true"] { background: #0f2b30; border-color: #57cbb0; color: var(--mint); }
+      .task[aria-pressed="true"] svg { color: var(--mint); }
+      .task[aria-pressed="true"]::after { content: '→'; margin-left: auto; }
+      .panel { background: linear-gradient(135deg, #122437, var(--paper) 70%); border: 1px solid #34495f; border-radius: 1.3rem; padding: clamp(1.2rem,3vw,2.1rem); min-width: 0; }
+      .panel h2 { margin: .55rem 0 .75rem; }
+      .summary, .note, .sub, .overview p { color: var(--muted); }
+      .actions { flex-wrap: wrap; gap: .75rem 1.15rem; margin-block: 1.25rem 1.7rem; font-size: .92rem; font-weight: 640; }
+      .go { background: var(--mint); color: #051923; text-decoration: none; padding: .65rem 1.05rem; border: 1px solid transparent; border-radius: .62rem; font-weight: 730; }
+      .output { padding-top: 1.45rem; border-top: 1px solid #33455b; }
+      .output .eyebrow { color: #b9c9e2; font-size: .72rem; }
+      .stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .5rem; margin: .8rem 0; }
+      .stat { display: flex; align-items: baseline; gap: .2rem .6rem; flex-wrap: wrap; color: var(--muted); font-size: .85rem; }
+      .stat strong { font: 650 clamp(1.3rem,2vw,1.75rem) var(--mono); color: var(--ink); }
+      .note { font-size: .92rem; min-height: 2.9em; }
+      code { font: .9em/1.6 var(--mono); color: #daf4f5; overflow-wrap: anywhere; }
+      .shell { padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .75rem; background: #07121f; margin-block: 1rem .6rem; }
+      .shell code { font-size: .84rem; min-width: 0; user-select: all; }
+      .shell button { color: var(--mint); flex-shrink: 0; min-width: 4.1rem; }
+      .sub { font-size: .79rem; }
+      #projects { padding-block: clamp(2.8rem,6vw,4.5rem); }
+      #projects h2 { font-size: 1.6rem; }
+      .catalog { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.2rem; margin: 1.3rem 0 0; }
+      .overview { border-top: 1px solid var(--line); padding: 1.2rem 0 .55rem; }
+      .overview h3 a { text-decoration: none; }
+      .overview p { margin: .4rem 0 .8rem; font-size: .93rem; }
+      .two { font-size: .9rem; gap: 1.1rem; flex-wrap: wrap; }
+      .two a:first-child { color: var(--mint); }
+      @media (max-width: 850px) {
+        #choose { grid-template-columns: 1fr; gap: 1rem; }
+        .tasks { grid-template-columns: repeat(3, minmax(0,1fr)); }
+        .task { padding: .65rem .85rem; font-size: .94rem; }
+        .task svg, .task[aria-pressed="true"]::after { display: none; }
+        .catalog { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      }
+      @media (max-width: 600px) {
+        header, nav { gap: .6rem; }
+        .brand { font-size: .93rem; }
+        .mark { font-size: .84rem; }
+        nav a { display: none; }
+        .intro { padding: 1.7rem 0 1.3rem; }
+        .intro p { font-size: .94rem; }
+        .tasks { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .42rem; }
+        .task { font-size: clamp(.77rem,3.6vw,.91rem); padding: .62rem; }
+        .task small { font-size: .71rem; }
+        .catalog { grid-template-columns: minmax(0,1fr); gap: .6rem; }
+        .summary, .note, .actions { font-size: .9rem; }
+        .stat { flex-direction: column; font-size: .74rem; overflow-wrap: anywhere; }
+        .stat strong { font-size: clamp(.94rem,4.5vw,1.24rem); }
+        .shell { align-items: flex-start; flex-direction: column; gap: .6rem; }
+        .shell button { width: 100%; }
+        .actions { gap: .75rem; }
+        .go { text-align: center; }
+      }
+      .sub .feedback, .sub[data-feedback] .requirements { display: none; }
+      .sub[data-feedback="success"] .success, .sub[data-feedback="manual"] .manual { display: inline; color: var(--mint); }
+      #choose > div { min-width: 0; }
+      #choose > [aria-live] { grid-column: auto / -1; }
+      #choose > .tasks[hidden] + div { grid-column: 1 / -1; }
+      .panel, .tasks, .task { min-width: 0; }
     </style>
   </head>
 
-  <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-
-    <header class="site-header">
-      <nav class="nav" aria-label="Primary navigation">
-        <a class="brand" href="#top" aria-label="mockingbird777 home">
-          <span class="brand-mark" aria-hidden="true">m7</span>
-          <span>mockingbird777</span>
-        </a>
-        <ul class="nav-links">
-          <li><a href="#choose">Choose a tool</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="https://github.com/mockingbird777">GitHub ↗</a></li>
-        </ul>
+  <body id="top">
+    <a class="skip" href="#main-content"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
+    <header>
+      <a class="brand" href="#top" translate="no"><span class="mark" aria-hidden="true">m7</span>mockingbird777</a>
+      <nav>
+        <a href="#projects"><span lang="en">All projects</span><span lang="zh-CN">全部项目</span></a>
+        <a href="https://github.com/mockingbird777">GitHub ↗</a>
+        <button id="language" class="pill" translate="no" hidden>中文</button>
       </nav>
     </header>
-
     <main id="main-content">
-      <section class="hero shell" id="top" aria-labelledby="hero-title">
-        <div>
-          <p class="eyebrow">Local-first developer tools</p>
-          <h1 id="hero-title">Safer AI automation.<span>Clearer systems.</span></h1>
-          <p class="hero-copy">
-            Six focused open-source tools for AI-agent security, observability, and code intelligence. Each turns a difficult question into inspectable evidence without uploading analyzed code, logs, traces, or API contracts to a hosted backend.
-          </p>
-          <div class="actions">
-            <a class="button button-primary" href="https://github.com/mockingbird777/hooktripwire">Start with HookTripwire ↗</a>
-            <a class="button button-secondary" href="https://mockingbird777.github.io/hooktripwire/">Open the security lab</a>
-          </div>
-          <ul class="trust-row" aria-label="Project principles">
-            <li>runs locally</li>
-            <li>no hosted analysis</li>
-            <li>MIT licensed</li>
-          </ul>
+      <div class="intro">
+        <h1><span lang="en">Review code. <b class="accent">Debug AI agents.</b></span><span lang="zh-CN">看懂代码，<b class="accent">排查智能体问题。</b></span></h1>
+        <p><span lang="en">Try six open-source tools with sample data in your browser. Analyze your own files locally.</span><span lang="zh-CN">六个开源工具，打开浏览器即可体验。分析自己的文件时，在本机运行对应命令。</span></p>
+      </div>
+      <section id="choose">
+        <div class="tasks" hidden>
+          <button class="task" data-tool="hooktripwire" aria-pressed="true" aria-controls="sample-hooktripwire">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v5c0 4.5 3.5 8 8 10 4.5-2 8-5.5 8-10V6z M8.5 12l2 2 5-5"/></svg>
+            <span><span lang="en">Review agent hooks</span><span lang="zh-CN">检查自动化钩子</span><small translate="no">HookTripwire</small></span>
+          </button>
+          <button class="task" data-tool="spangarden" aria-pressed="false" aria-controls="sample-spangarden">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16 M8 6h12 M8 12h5 M8 18h9 M17 12h3"/></svg>
+            <span><span lang="en">Trace agent retries</span><span lang="zh-CN">追踪调用重试</span><small translate="no">SpanGarden</small></span>
+          </button>
+          <button class="task" data-tool="archlens" aria-pressed="false" aria-controls="sample-archlens">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h6v6H3z M15 15h6v6h-6z M3 15h6v6H3z M6 9v6 M9 6h5a4 4 0 0 1 4 4v5"/></svg>
+            <span><span lang="en">Map dependencies</span><span lang="zh-CN">查看代码依赖</span><small translate="no">ArchLens</small></span>
+          </button>
+          <button class="task" data-tool="logloom" aria-pressed="false" aria-controls="sample-logloom">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>
+            <span><span lang="en">Investigate logs</span><span lang="zh-CN">排查日志异常</span><small translate="no">LogLoom</small></span>
+          </button>
+          <button class="task" data-tool="specsentinel" aria-pressed="false" aria-controls="sample-specsentinel">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16 M4 8h8 M4 16h8 M16 12h5"/></svg>
+            <span><span lang="en">Compare OpenAPI specs</span><span lang="zh-CN">比较 API 变更</span><small translate="no">SpecSentinel</small></span>
+          </button>
+          <button class="task" data-tool="task2tool" aria-pressed="false" aria-controls="sample-task2tool">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6 M7 10h6 M10 7v6"/></svg>
+            <span><span lang="en">Find skills & MCP tools</span><span lang="zh-CN">查找 MCP 工具</span><small translate="no">Task2Tool</small></span>
+          </button>
         </div>
-
-        <div class="hero-panel" aria-label="HookTripwire command preview">
-          <div class="terminal">
-            <div class="terminal-bar">
-              <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="terminal-label">hooktripwire · static audit</span>
-            </div>
-            <div class="terminal-body">
-              <code class="command">npx --yes github:mockingbird777/hooktripwire#v0.3.0 .claude .cursor .github/workflows --map-hooks</code>
-              <p class="audit-label">Audit surface</p>
-              <ul class="audit-list">
-                <li><span>Hook config → local script graph</span><span>STATIC</span></li>
-                <li><span>Workflow permissions</span><span>OFFLINE</span></li>
-                <li><span>Shell-backed automation</span><span>NO EXEC</span></li>
-                <li><span>Mutable dependencies</span><span>TRACEABLE</span></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section shell" aria-labelledby="start-title">
-        <div class="start-here">
-          <div class="start-copy">
-            <span class="flag">START HERE · AGENT SECURITY</span>
-            <h3 id="start-title">HookTripwire</h3>
-            <p>
-              Audit coding-agent hooks before execution, then trace statically provable local references from configuration to scripts and findings with HookGraph—without running scanned code.
-            </p>
+        <div aria-live="polite" aria-relevant="additions text">
+          <article class="panel" id="sample-hooktripwire" aria-labelledby="question-hooktripwire">
+            <div class="eyebrow" translate="no">HookTripwire &nbsp; / &nbsp; v0.3.0</div>
+            <h2 id="question-hooktripwire"><span lang="en">What runs before a commit?</span><span lang="zh-CN">提交代码前会运行什么？</span></h2>
+            <p class="summary"><span lang="en">Follow Claude Code, Cursor and VS Code hooks to the scripts they reference. HookTripwire reads commands without running them.</span><span lang="zh-CN">从 Claude Code、Cursor 和 VS Code 配置追踪脚本引用。HookTripwire 只读取命令文本，不会执行它们。</span></p>
             <div class="actions">
-              <a class="button button-primary" href="https://mockingbird777.github.io/hooktripwire/">Open security lab ↗</a>
-              <a class="button button-secondary" href="https://github.com/mockingbird777/hooktripwire">View repository</a>
-              <a class="button button-secondary" href="https://github.com/mockingbird777/hooktripwire" aria-label="Star HookTripwire on GitHub">☆ Star</a>
+              <a class="go" href="https://mockingbird777.github.io/hooktripwire/"><span lang="en">Open browser demo ↗</span><span lang="zh-CN">打开在线演示 ↗</span></a>
+              <a href="https://github.com/mockingbird777/hooktripwire">GitHub ↗</a>
+              <a href="https://github.com/mockingbird777/hooktripwire/blob/main/README.zh-CN.md" lang="zh-CN">中文指南</a>
             </div>
-          </div>
-          <dl class="start-details">
-            <div class="detail-row">
-              <dt>Works with</dt>
-              <dd>Claude Code, Cursor, VS Code, and GitHub Actions</dd>
+            <div class="output">
+              <p class="eyebrow"><span lang="en">CLI sample output</span><span lang="zh-CN">命令行样例结果</span></p>
+              <div class="stats">
+                <div class="stat"><strong translate="no">7</strong> <span lang="en">findings</span><span lang="zh-CN">条发现</span></div>
+                <div class="stat"><strong translate="no">3</strong> <span lang="en">critical</span><span lang="zh-CN">项严重</span></div>
+                <div class="stat"><strong translate="no">4</strong> <span lang="en">high</span><span lang="zh-CN">项高危</span></div>
+              </div>
+              <p class="note"><span lang="en">The sample points to a variable in <code>beforeCommit</code>. Check its value to identify the script.</span><span lang="zh-CN">示例的 <code>beforeCommit</code> 路径包含变量，需要确认变量的值才能找到对应脚本。</span></p>
             </div>
-            <div class="detail-row">
-              <dt>Reports</dt>
-              <dd>Terminal, JSON, SARIF, standalone HTML, and bounded HookGraph evidence</dd>
+            <div class="row shell">
+              <code translate="no">npx --yes github:mockingbird777/hooktripwire#v0.3.0 --demo --map-hooks --fail-on none</code>
+              <button class="pill copy" hidden><span lang="en">Copy</span><span lang="zh-CN">复制</span></button>
             </div>
-            <div class="detail-row">
-              <dt>Trust model</dt>
-              <dd>Static analysis only; scanned commands are never executed</dd>
-            </div>
-            <div class="detail-row">
-              <dt>Automation</dt>
-              <dd>Reusable GitHub Action and stable CI exit codes</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      <section class="section shell" id="choose" aria-labelledby="choose-title">
-        <div class="section-heading">
-          <h2 id="choose-title">Start with the question you need answered.</h2>
-          <p>Choose a job. This tiny guide runs entirely in your browser and points to the smallest useful tool.</p>
-        </div>
-        <div class="chooser">
-          <div class="chooser-control">
-            <label for="job-select">What are you trying to do?</label>
-            <p>No signup, upload, or background request—just a local recommendation.</p>
-            <select id="job-select" name="job">
-              <option value="hooktripwire">Review agent hooks before they run</option>
-              <option value="spangarden">Explain a slow or looping agent run</option>
-              <option value="archlens">Understand an unfamiliar codebase</option>
-              <option value="logloom">Investigate noisy production logs</option>
-              <option value="specsentinel">Stop breaking OpenAPI changes</option>
-              <option value="task2tool">Find the right capability for an agent task</option>
-            </select>
-          </div>
-          <article class="chooser-result" aria-live="polite" aria-atomic="true">
-            <span class="recommendation-label">Recommended tool</span>
-            <h3 id="recommendation-name">HookTripwire</h3>
-            <p id="recommendation-copy">Map statically provable local hook references from configuration to scripts and findings before anything executes.</p>
+            <p class="sub" role="status"><span class="requirements"><span lang="en">Requires Node.js 20+, npm and Git. The first run downloads the tool.</span><span lang="zh-CN">需安装 Node.js 20 或更新版本、npm 和 Git，首次运行会联网下载工具。</span></span><span class="feedback success"><span lang="en">Command copied. Paste it in your terminal.</span><span lang="zh-CN">命令已复制，可粘贴到终端。</span></span><span class="feedback manual"><span lang="en">Select and copy the command above.</span><span lang="zh-CN">请手动复制上方命令。</span></span></p>
+          </article>
+          <article class="panel" id="sample-spangarden" aria-labelledby="question-spangarden" hidden>
+            <div class="eyebrow" translate="no">SpanGarden &nbsp; / &nbsp; v0.2.0</div>
+            <h2 id="question-spangarden"><span lang="en">Did the failed call recover?</span><span lang="zh-CN">失败的调用恢复了吗？</span></h2>
+            <p class="summary"><span lang="en">Read OpenTelemetry and AI agent traces locally. See how retries, overlapping spans and token usage contribute to a slow run.</span><span lang="zh-CN">在本机查看 OpenTelemetry 和智能体调用链，分析重试、重叠调用和令牌用量。</span></p>
             <div class="actions">
-              <a class="button button-primary" id="recommendation-demo" href="https://mockingbird777.github.io/hooktripwire/">Open live demo ↗</a>
-              <a class="button button-secondary" id="recommendation-repo" href="https://github.com/mockingbird777/hooktripwire">View on GitHub</a>
+              <a class="go" href="https://mockingbird777.github.io/spangarden/"><span lang="en">Open browser demo ↗</span><span lang="zh-CN">打开在线演示 ↗</span></a>
+              <a href="https://github.com/mockingbird777/spangarden">GitHub ↗</a>
+              <a href="https://github.com/mockingbird777/spangarden/blob/main/README.zh-CN.md" lang="zh-CN">中文指南</a>
             </div>
+            <div class="output">
+              <p class="eyebrow"><span lang="en">CLI sample output</span><span lang="zh-CN">命令行样例结果</span></p>
+              <div class="stats">
+                <div class="stat"><strong translate="no">2</strong> <span lang="en">failed calls</span><span lang="zh-CN">次调用失败</span></div>
+                <div class="stat"><strong translate="no">680 ms</strong> <span lang="en">to recover</span><span lang="zh-CN">恢复耗时</span></div>
+                <div class="stat"><strong translate="no">2.85 s</strong> <span lang="en">total time</span><span lang="zh-CN">总耗时</span></div>
+              </div>
+              <p class="note"><span lang="en">The weather tool succeeds on attempt three. Recovery time starts when the first failure ends.</span><span lang="zh-CN">天气工具在第 3 次调用时成功。恢复耗时从第一次失败结束时开始计算。</span></p>
+            </div>
+            <div class="row shell">
+              <code translate="no">npx --yes github:mockingbird777/spangarden#v0.2.0 --demo</code>
+              <button class="pill copy" hidden><span lang="en">Copy</span><span lang="zh-CN">复制</span></button>
+            </div>
+            <p class="sub" role="status"><span class="requirements"><span lang="en">Requires Node.js 20+, npm and Git. The first run downloads the tool.</span><span lang="zh-CN">需安装 Node.js 20 或更新版本、npm 和 Git，首次运行会联网下载工具。</span></span><span class="feedback success"><span lang="en">Command copied. Paste it in your terminal.</span><span lang="zh-CN">命令已复制，可粘贴到终端。</span></span><span class="feedback manual"><span lang="en">Select and copy the command above.</span><span lang="zh-CN">请手动复制上方命令。</span></span></p>
+          </article>
+          <article class="panel" id="sample-archlens" aria-labelledby="question-archlens" hidden>
+            <div class="eyebrow" translate="no">ArchLens &nbsp; / &nbsp; main</div>
+            <h2 id="question-archlens"><span lang="en">Which files depend on my change?</span><span lang="zh-CN">改动会影响哪些文件？</span></h2>
+            <p class="summary"><span lang="en">Find circular imports and trace a changed module back to its importers across JavaScript, TypeScript, Python and Go.</span><span lang="zh-CN">在 JavaScript、TypeScript、Python 和 Go 项目中识别循环依赖，沿引用路径找出受改动影响的文件。</span></p>
+            <div class="actions">
+              <a class="go" href="https://mockingbird777.github.io/archlens/"><span lang="en">Open browser demo ↗</span><span lang="zh-CN">打开在线演示 ↗</span></a>
+              <a href="https://github.com/mockingbird777/archlens">GitHub ↗</a>
+              <a href="https://github.com/mockingbird777/archlens/blob/main/README.zh-CN.md" lang="zh-CN">中文指南</a>
+            </div>
+            <div class="output">
+              <p class="eyebrow"><span lang="en">CLI sample output</span><span lang="zh-CN">命令行样例结果</span></p>
+              <div class="stats">
+                <div class="stat"><strong translate="no">7</strong> <span lang="en">files</span><span lang="zh-CN">个文件</span></div>
+                <div class="stat"><strong translate="no">6</strong> <span lang="en">dependencies</span><span lang="zh-CN">条依赖</span></div>
+                <div class="stat"><strong translate="no">2</strong> <span lang="en">cycles</span><span lang="zh-CN">组循环</span></div>
+              </div>
+              <p class="note"><span lang="en">Open <code>archlens-demo.html</code> to follow the impact from <code>src/a.ts</code> through <code>src/b.ts</code> to <code>src/c.js</code>.</span><span lang="zh-CN">打开 <code>archlens-demo.html</code>，查看 <code>src/a.ts</code> 的改动如何经 <code>src/b.ts</code> 影响 <code>src/c.js</code>。</span></p>
+            </div>
+            <div class="row shell">
+              <code translate="no">npx --yes github:mockingbird777/archlens#main --demo</code>
+              <button class="pill copy" hidden><span lang="en">Copy</span><span lang="zh-CN">复制</span></button>
+            </div>
+            <p class="sub" role="status"><span class="requirements"><span lang="en">Requires Node.js 20+, npm and Git. The first run downloads the tool.</span><span lang="zh-CN">需安装 Node.js 20 或更新版本、npm 和 Git，首次运行会联网下载工具。</span></span><span class="feedback success"><span lang="en">Command copied. Paste it in your terminal.</span><span lang="zh-CN">命令已复制，可粘贴到终端。</span></span><span class="feedback manual"><span lang="en">Select and copy the command above.</span><span lang="zh-CN">请手动复制上方命令。</span></span></p>
+          </article>
+          <article class="panel" id="sample-logloom" aria-labelledby="question-logloom" hidden>
+            <div class="eyebrow" translate="no">LogLoom &nbsp; / &nbsp; v0.3.0</div>
+            <h2 id="question-logloom"><span lang="en">What happened before the errors?</span><span lang="zh-CN">报错前发生了什么？</span></h2>
+            <p class="summary"><span lang="en">Group recurring messages and find error bursts and latency spikes in NDJSON, logfmt and plain text logs.</span><span lang="zh-CN">对 NDJSON、logfmt 和纯文本日志中的重复消息分组，找出错误集中出现和延迟飙升的时段。</span></p>
+            <div class="actions">
+              <a class="go" href="https://mockingbird777.github.io/logloom/"><span lang="en">Open browser demo ↗</span><span lang="zh-CN">打开在线演示 ↗</span></a>
+              <a href="https://github.com/mockingbird777/logloom">GitHub ↗</a>
+              <a href="https://github.com/mockingbird777/logloom/blob/main/README.zh-CN.md" lang="zh-CN">中文指南</a>
+            </div>
+            <div class="output">
+              <p class="eyebrow"><span lang="en">CLI sample output</span><span lang="zh-CN">命令行样例结果</span></p>
+              <div class="stats">
+                <div class="stat"><strong translate="no">19</strong> <span lang="en">events</span><span lang="zh-CN">条事件</span></div>
+                <div class="stat"><strong translate="no">6</strong> <span lang="en">errors</span><span lang="zh-CN">条错误</span></div>
+                <div class="stat"><strong translate="no">2</strong> <span lang="en">anomalies</span><span lang="zh-CN">处异常</span></div>
+              </div>
+              <p class="note"><span lang="en">Four payment warnings precede failed attempts. Check the processor logs to investigate the connection.</span><span lang="zh-CN">4 次连接降级告警后都出现了支付失败。可先排查支付处理器日志，再判断原因。</span></p>
+            </div>
+            <div class="row shell">
+              <code translate="no">npx --yes github:mockingbird777/logloom#v0.3.0 demo --precursors</code>
+              <button class="pill copy" hidden><span lang="en">Copy</span><span lang="zh-CN">复制</span></button>
+            </div>
+            <p class="sub" role="status"><span class="requirements"><span lang="en">Requires Node.js 20+, npm and Git. The first run downloads the tool.</span><span lang="zh-CN">需安装 Node.js 20 或更新版本、npm 和 Git，首次运行会联网下载工具。</span></span><span class="feedback success"><span lang="en">Command copied. Paste it in your terminal.</span><span lang="zh-CN">命令已复制，可粘贴到终端。</span></span><span class="feedback manual"><span lang="en">Select and copy the command above.</span><span lang="zh-CN">请手动复制上方命令。</span></span></p>
+          </article>
+          <article class="panel" id="sample-specsentinel" aria-labelledby="question-specsentinel" hidden>
+            <div class="eyebrow" translate="no">SpecSentinel &nbsp; / &nbsp; v0.3.0</div>
+            <h2 id="question-specsentinel"><span lang="en">Will this change break a client?</span><span lang="zh-CN">接口变更会影响客户端吗？</span></h2>
+            <p class="summary"><span lang="en">Compare OpenAPI 3.x contracts for removed endpoints, incompatible schemas and changes to authentication or OAuth scopes.</span><span lang="zh-CN">比较两份 OpenAPI 3.x 文档，检查接口删除、数据结构不兼容和认证要求或 OAuth 权限范围的变化。</span></p>
+            <div class="actions">
+              <a class="go" href="https://mockingbird777.github.io/specsentinel/"><span lang="en">Open browser demo ↗</span><span lang="zh-CN">打开在线演示 ↗</span></a>
+              <a href="https://github.com/mockingbird777/specsentinel">GitHub ↗</a>
+              <a href="https://github.com/mockingbird777/specsentinel/blob/main/README.zh-CN.md" lang="zh-CN">中文指南</a>
+            </div>
+            <div class="output">
+              <p class="eyebrow"><span lang="en">CLI sample output</span><span lang="zh-CN">命令行样例结果</span></p>
+              <div class="stats">
+                <div class="stat"><strong translate="no">17</strong> <span lang="en">changes</span><span lang="zh-CN">项变更</span></div>
+                <div class="stat"><strong translate="no">2</strong> <span lang="en">critical</span><span lang="zh-CN">项严重</span></div>
+                <div class="stat"><strong translate="no">15</strong> <span lang="en">high</span><span lang="zh-CN">项高危</span></div>
+              </div>
+              <p class="note"><span lang="en"><code>/legacy</code> disappears. <code>GET /reports</code> accepts more callers. Review both before release.</span><span lang="zh-CN"><code>/legacy</code> 被移除，<code>GET /reports</code> 的访问要求放宽。发布前需要分别核查。</span></p>
+            </div>
+            <div class="row shell">
+              <code translate="no">npx --yes github:mockingbird777/specsentinel#v0.3.0 demo</code>
+              <button class="pill copy" hidden><span lang="en">Copy</span><span lang="zh-CN">复制</span></button>
+            </div>
+            <p class="sub" role="status"><span class="requirements"><span lang="en">Requires Node.js 20+, npm and Git. The first run downloads the tool.</span><span lang="zh-CN">需安装 Node.js 20 或更新版本、npm 和 Git，首次运行会联网下载工具。</span></span><span class="feedback success"><span lang="en">Command copied. Paste it in your terminal.</span><span lang="zh-CN">命令已复制，可粘贴到终端。</span></span><span class="feedback manual"><span lang="en">Select and copy the command above.</span><span lang="zh-CN">请手动复制上方命令。</span></span></p>
+          </article>
+          <article class="panel" id="sample-task2tool" aria-labelledby="question-task2tool" hidden>
+            <div class="eyebrow" translate="no">Task2Tool &nbsp; / &nbsp; v0.3.0</div>
+            <h2 id="question-task2tool"><span lang="en">Which tools fit this task?</span><span lang="zh-CN">哪些工具适合当前任务？</span></h2>
+            <p class="summary"><span lang="en">Search local AI skills, prompts and MCP servers. See what each match covers without starting a server or calling a model.</span><span lang="zh-CN">在本机检索技能、提示词和 MCP 服务，查看每个候选项覆盖的任务，无需启动服务或调用模型。</span></p>
+            <div class="actions">
+              <a class="go" href="https://mockingbird777.github.io/task2tool/"><span lang="en">Open browser demo ↗</span><span lang="zh-CN">打开在线演示 ↗</span></a>
+              <a href="https://github.com/mockingbird777/task2tool">GitHub ↗</a>
+              <a href="https://github.com/mockingbird777/task2tool/blob/main/README.zh-CN.md" lang="zh-CN">中文指南</a>
+            </div>
+            <div class="output">
+              <p class="eyebrow"><span lang="en">CLI sample output</span><span lang="zh-CN">命令行样例结果</span></p>
+              <div class="stats">
+                <div class="stat"><strong translate="no">8</strong> <span lang="en">resources</span><span lang="zh-CN">项资源</span></div>
+                <div class="stat"><strong translate="no">2</strong> <span lang="en">matches</span><span lang="zh-CN">个匹配</span></div>
+                <div class="stat"><strong translate="no">14.273</strong> <span lang="en">top score</span><span lang="zh-CN">最高分</span></div>
+              </div>
+              <p class="note"><span lang="en">Try <code>demo "write a blameless incident summary"</code> to move the Incident Brief prompt to the top.</span><span lang="zh-CN">改用 <code>demo "write a blameless incident summary"</code>，首选项会变成 Incident Brief 提示词。</span></p>
+            </div>
+            <div class="row shell">
+              <code translate="no">npx --yes github:mockingbird777/task2tool#v0.3.0 demo</code>
+              <button class="pill copy" hidden><span lang="en">Copy</span><span lang="zh-CN">复制</span></button>
+            </div>
+            <p class="sub" role="status"><span class="requirements"><span lang="en">Requires Node.js 20+, npm and Git. The first run downloads the tool.</span><span lang="zh-CN">需安装 Node.js 20 或更新版本、npm 和 Git，首次运行会联网下载工具。</span></span><span class="feedback success"><span lang="en">Command copied. Paste it in your terminal.</span><span lang="zh-CN">命令已复制，可粘贴到终端。</span></span><span class="feedback manual"><span lang="en">Select and copy the command above.</span><span lang="zh-CN">请手动复制上方命令。</span></span></p>
           </article>
         </div>
       </section>
-
-      <section class="section shell" id="projects" aria-labelledby="projects-title">
-        <div class="section-heading">
-          <h2 id="projects-title">One focused tool for each hard question.</h2>
-          <p>Every project has a documented quick-start path, realistic examples, documented trade-offs, tests, and a public roadmap.</p>
-        </div>
-
-        <div class="project-grid">
-          <article class="project-card" id="project-hooktripwire">
-            <div class="project-index">01 <span>AGENT SECURITY</span></div>
-            <h3>HookTripwire <span class="version">v0.3.0</span></h3>
-            <p class="project-value">HookGraph maps hook configuration to local scripts and security findings—statically, with explicit unknowns.</p>
-            <div class="card-links">
-              <a href="https://github.com/mockingbird777/hooktripwire">Repository</a>
-              <a href="https://mockingbird777.github.io/hooktripwire/">Demo ↗</a>
-              <a href="https://github.com/mockingbird777/hooktripwire" aria-label="Star HookTripwire on GitHub">☆ Star</a>
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title"><span lang="en">Demos and guides</span><span lang="zh-CN">演示与使用指南</span></h2>
+        <div class="catalog">
+          <article class="overview" id="project-hooktripwire">
+            <h3><a href="https://github.com/mockingbird777/hooktripwire" translate="no">HookTripwire ↗</a></h3>
+            <p><span lang="en">Review agent hooks</span><span lang="zh-CN">检查自动化钩子</span></p>
+            <div class="two">
+              <a href="https://mockingbird777.github.io/hooktripwire/"><span lang="en">Demo</span><span lang="zh-CN">演示</span></a>
+              <a href="https://github.com/mockingbird777/hooktripwire#readme">English</a>
+              <a href="https://github.com/mockingbird777/hooktripwire/blob/main/README.zh-CN.md">中文指南</a>
             </div>
           </article>
-
-          <article class="project-card" id="project-spangarden">
-            <div class="project-index">02 <span>OBSERVABILITY</span></div>
-            <h3>SpanGarden <span class="version">v0.2.0</span></h3>
-            <p class="project-value">Recovery Ledger records high-confidence retry recovery evidence with failed attempts, timing, tokens, and local cost estimates.</p>
-            <div class="card-links">
-              <a href="https://github.com/mockingbird777/spangarden">Repository</a>
-              <a href="https://mockingbird777.github.io/spangarden/">Demo ↗</a>
-              <a href="https://github.com/mockingbird777/spangarden" aria-label="Star SpanGarden on GitHub">☆ Star</a>
+          <article class="overview" id="project-spangarden">
+            <h3><a href="https://github.com/mockingbird777/spangarden" translate="no">SpanGarden ↗</a></h3>
+            <p><span lang="en">Trace agent retries</span><span lang="zh-CN">追踪调用重试</span></p>
+            <div class="two">
+              <a href="https://mockingbird777.github.io/spangarden/"><span lang="en">Demo</span><span lang="zh-CN">演示</span></a>
+              <a href="https://github.com/mockingbird777/spangarden#readme">English</a>
+              <a href="https://github.com/mockingbird777/spangarden/blob/main/README.zh-CN.md">中文指南</a>
             </div>
           </article>
-
-          <article class="project-card" id="project-archlens">
-            <div class="project-index">03 <span>CODE INTELLIGENCE</span></div>
-            <h3>ArchLens <span class="version">v0.3.0</span></h3>
-            <p class="project-value">Trace reverse change impact with deterministic shortest witnesses and explicit output safety limits.</p>
-            <div class="card-links">
-              <a href="https://github.com/mockingbird777/archlens">Repository</a>
-              <a href="https://mockingbird777.github.io/archlens/">Demo ↗</a>
-              <a href="https://github.com/mockingbird777/archlens" aria-label="Star ArchLens on GitHub">☆ Star</a>
+          <article class="overview" id="project-archlens">
+            <h3><a href="https://github.com/mockingbird777/archlens" translate="no">ArchLens ↗</a></h3>
+            <p><span lang="en">Map dependencies</span><span lang="zh-CN">查看代码依赖</span></p>
+            <div class="two">
+              <a href="https://mockingbird777.github.io/archlens/"><span lang="en">Demo</span><span lang="zh-CN">演示</span></a>
+              <a href="https://github.com/mockingbird777/archlens#readme">English</a>
+              <a href="https://github.com/mockingbird777/archlens/blob/main/README.zh-CN.md">中文指南</a>
             </div>
           </article>
-
-          <article class="project-card" id="project-logloom">
-            <div class="project-index">04 <span>LOG ANALYSIS</span></div>
-            <h3>LogLoom <span class="version">v0.3.0</span></h3>
-            <p class="project-value">Surface candidate failure precursors from redacted service-local event sequences, with support, lift, and timing.</p>
-            <div class="card-links">
-              <a href="https://github.com/mockingbird777/logloom">Repository</a>
-              <a href="https://mockingbird777.github.io/logloom/">Demo ↗</a>
-              <a href="https://github.com/mockingbird777/logloom" aria-label="Star LogLoom on GitHub">☆ Star</a>
+          <article class="overview" id="project-logloom">
+            <h3><a href="https://github.com/mockingbird777/logloom" translate="no">LogLoom ↗</a></h3>
+            <p><span lang="en">Investigate logs</span><span lang="zh-CN">排查日志异常</span></p>
+            <div class="two">
+              <a href="https://mockingbird777.github.io/logloom/"><span lang="en">Demo</span><span lang="zh-CN">演示</span></a>
+              <a href="https://github.com/mockingbird777/logloom#readme">English</a>
+              <a href="https://github.com/mockingbird777/logloom/blob/main/README.zh-CN.md">中文指南</a>
             </div>
           </article>
-
-          <article class="project-card" id="project-specsentinel">
-            <div class="project-index">05 <span>API SAFETY</span></div>
-            <h3>SpecSentinel <span class="version">v0.3.0</span></h3>
-            <p class="project-value">Detect declared API access broadening: anonymous alternatives, removed OAuth scopes, and weaker security choices.</p>
-            <div class="card-links">
-              <a href="https://github.com/mockingbird777/specsentinel">Repository</a>
-              <a href="https://mockingbird777.github.io/specsentinel/">Demo ↗</a>
-              <a href="https://github.com/mockingbird777/specsentinel" aria-label="Star SpecSentinel on GitHub">☆ Star</a>
+          <article class="overview" id="project-specsentinel">
+            <h3><a href="https://github.com/mockingbird777/specsentinel" translate="no">SpecSentinel ↗</a></h3>
+            <p><span lang="en">Compare OpenAPI specs</span><span lang="zh-CN">比较 API 变更</span></p>
+            <div class="two">
+              <a href="https://mockingbird777.github.io/specsentinel/"><span lang="en">Demo</span><span lang="zh-CN">演示</span></a>
+              <a href="https://github.com/mockingbird777/specsentinel#readme">English</a>
+              <a href="https://github.com/mockingbird777/specsentinel/blob/main/README.zh-CN.md">中文指南</a>
             </div>
           </article>
-
-          <article class="project-card" id="project-task2tool">
-            <div class="project-index">06 <span>CAPABILITY ROUTING</span></div>
-            <h3>Task2Tool <span class="version">v0.3.0</span></h3>
-            <p class="project-value">Compose complementary capabilities by marginal lexical coverage and disclose exactly what remains uncovered.</p>
-            <div class="card-links">
-              <a href="https://github.com/mockingbird777/task2tool">Repository</a>
-              <a href="https://mockingbird777.github.io/task2tool/">Demo ↗</a>
-              <a href="https://github.com/mockingbird777/task2tool" aria-label="Star Task2Tool on GitHub">☆ Star</a>
+          <article class="overview" id="project-task2tool">
+            <h3><a href="https://github.com/mockingbird777/task2tool" translate="no">Task2Tool ↗</a></h3>
+            <p><span lang="en">Find skills & MCP tools</span><span lang="zh-CN">查找 MCP 工具</span></p>
+            <div class="two">
+              <a href="https://mockingbird777.github.io/task2tool/"><span lang="en">Demo</span><span lang="zh-CN">演示</span></a>
+              <a href="https://github.com/mockingbird777/task2tool#readme">English</a>
+              <a href="https://github.com/mockingbird777/task2tool/blob/main/README.zh-CN.md">中文指南</a>
             </div>
           </article>
-        </div>
-
-        <div class="principles" aria-label="Collection principles">
-          <div class="principle">
-            <strong>Local-first privacy</strong>
-            <p>Analyzed code, logs, traces, and API contracts are not uploaded to a hosted backend.</p>
-          </div>
-          <div class="principle">
-            <strong>Automation-ready</strong>
-            <p>Stable structured output, meaningful exit codes, and CI-friendly workflows.</p>
-          </div>
-          <div class="principle">
-            <strong>Open by default</strong>
-            <p>MIT licensed, with public roadmaps and contribution paths in every repository.</p>
-          </div>
         </div>
       </section>
     </main>
-
-    <footer class="site-footer">
-      <div class="footer-row">
-        <p>© 2026 mockingbird777 · Local-first by design · MIT licensed</p>
-        <p>This page loads no remote assets, analytics, or telemetry · <a href="https://github.com/mockingbird777">View GitHub profile ↗</a></p>
-      </div>
+    <footer>
+      <p>© 2026 mockingbird777 · MIT · <span lang="en">No analytics or file uploads</span><span lang="zh-CN">无统计追踪，无需上传文件</span></p>
+      <a href="https://github.com/mockingbird777"><span lang="en">Explore on GitHub ↗</span><span lang="zh-CN">前往 GitHub ↗</span></a>
     </footer>
-
     <script>
       (() => {
         "use strict";
-
-        const tools = Object.freeze({
-          hooktripwire: {
-            name: "HookTripwire",
-            copy: "Map statically provable local hook references from configuration to scripts and findings before anything executes.",
-            demo: "https://mockingbird777.github.io/hooktripwire/",
-            repo: "https://github.com/mockingbird777/hooktripwire"
-          },
-          spangarden: {
-            name: "SpanGarden",
-            copy: "Build a high-confidence Recovery Ledger with auditable failed attempts, timing, tokens, and opt-in local cost evidence.",
-            demo: "https://mockingbird777.github.io/spangarden/",
-            repo: "https://github.com/mockingbird777/spangarden"
-          },
-          archlens: {
-            name: "ArchLens",
-            copy: "Trace reverse change impact from edited files to affected importers with deterministic shortest witness paths.",
-            demo: "https://mockingbird777.github.io/archlens/",
-            repo: "https://github.com/mockingbird777/archlens"
-          },
-          logloom: {
-            name: "LogLoom",
-            copy: "Surface candidate failure precursors from redacted, service-local sequences with support, lift, and median timing.",
-            demo: "https://mockingbird777.github.io/logloom/",
-            repo: "https://github.com/mockingbird777/logloom"
-          },
-          specsentinel: {
-            name: "SpecSentinel",
-            copy: "Detect breaking changes and declared access broadening, including anonymous alternatives and removed OAuth scopes.",
-            demo: "https://mockingbird777.github.io/specsentinel/",
-            repo: "https://github.com/mockingbird777/specsentinel"
-          },
-          task2tool: {
-            name: "Task2Tool",
-            copy: "Compose complementary capabilities by marginal lexical coverage and show exactly which task terms remain uncovered.",
-            demo: "https://mockingbird777.github.io/task2tool/",
-            repo: "https://github.com/mockingbird777/task2tool"
+        const byId = id => document.getElementById(id);
+        const list = document.querySelector(".tasks");
+        const buttons = Array.from(list.querySelectorAll("button"));
+        const language = byId("language");
+        const url = new URL(window.location.href);
+        const initial = url.searchParams.get("tool");
+        const requested = url.searchParams.get("lang");
+        let chinese = requested === "zh" || (requested !== "en" && /^zh/i.test(navigator.language));
+        let current = buttons.find(b => b.dataset.tool === initial) || buttons[0];
+        function update(share = true) {
+          document.documentElement.lang = chinese ? "zh-CN" : "en";
+          language.textContent = chinese ? "English" : "中文";
+          document.title = current.querySelector("small").textContent + (chinese ? " · 开源开发工具" : " · Local developer tools") + " · mockingbird777";
+          for (const button of buttons) {
+            const active = button === current;
+            button.setAttribute("aria-pressed", String(active));
+            byId(button.getAttribute("aria-controls")).hidden = !active;
           }
-        });
-
-        const select = document.querySelector("#job-select");
-        const name = document.querySelector("#recommendation-name");
-        const copy = document.querySelector("#recommendation-copy");
-        const demo = document.querySelector("#recommendation-demo");
-        const repo = document.querySelector("#recommendation-repo");
-
-        if (!select || !name || !copy || !demo || !repo) return;
-
-        select.addEventListener("change", () => {
-          const recommendation = tools[select.value];
-          if (!recommendation) return;
-
-          name.textContent = recommendation.name;
-          copy.textContent = recommendation.copy;
-          demo.href = recommendation.demo;
-          repo.href = recommendation.repo;
-        });
+          if (share) {
+            const next = new URL(window.location.href);
+            next.searchParams.set("tool", current.dataset.tool);
+            next.searchParams.set("lang", chinese ? "zh" : "en");
+            next.hash = "";
+            history.replaceState(null, "", next);
+          }
+        }
+        for (const button of buttons) {
+          button.addEventListener("click", () => { current = button; update(); });
+        }
+        language.addEventListener("click", () => { chinese = !chinese; update(); });
+        for (const button of document.querySelectorAll(".copy")) {
+          const code = button.previousElementSibling;
+          const status = button.closest("article").querySelector("[role=status]");
+          let reset;
+          button.addEventListener("click", async () => {
+            clearTimeout(reset);
+            delete status.dataset.feedback;
+            try {
+              await navigator.clipboard.writeText(code.textContent);
+              status.dataset.feedback = "success";
+            } catch {
+              const range = document.createRange();
+              range.selectNodeContents(code);
+              const selection = window.getSelection();
+              selection.removeAllRanges();
+              selection.addRange(range);
+              status.dataset.feedback = "manual";
+            }
+            reset = setTimeout(() => { delete status.dataset.feedback; }, 3500);
+          });
+          button.hidden = false;
+        }
+        update(false);
+        list.hidden = false;
+        language.hidden = false;
       })();
     </script>
   </body>
