@@ -1,118 +1,82 @@
-<p align="center">
-  <img src="./assets/banner.svg" alt="mockingbird777 — local-first developer tools" width="100%" />
-</p>
+# Developer tools for code review and AI agents
 
-<p align="center">
-  <strong>Open-source tools for AI-agent security, observability, and code intelligence.</strong><br />
-  Local-first · useful in sixty seconds · designed for automation
-</p>
+[**Open the interactive guide**](https://mockingbird777.github.io/) · [中文导航](https://mockingbird777.github.io/?lang=zh) · [GitHub profile](https://github.com/mockingbird777)
 
-<p align="center">
-  <a href="https://github.com/mockingbird777?tab=repositories">Repositories</a>
-  ·
-  <a href="https://github.com/mockingbird777/hooktripwire/issues">Ideas & feedback</a>
-  ·
-  <a href="https://github.com/mockingbird777/hooktripwire/discussions">Discussions</a>
-</p>
+Choose a task, explore a sample in your browser, then run the CLI on your own files. The six projects are maintained in separate repositories. Each has its own issue tracker, roadmap and usage guide.
 
-## Start here: audit the automation your coding agent can execute
+| Task | Source and documentation | Browser demo | 中文指南 |
+| --- | --- | --- | --- |
+| [Review agent hooks](https://mockingbird777.github.io/?tool=hooktripwire&lang=en) | [HookTripwire](https://github.com/mockingbird777/hooktripwire) | [Compare two configurations ↗](https://mockingbird777.github.io/hooktripwire/) | [检查自动化钩子](https://github.com/mockingbird777/hooktripwire/blob/main/README.zh-CN.md) |
+| [Trace agent retries](https://mockingbird777.github.io/?tool=spangarden&lang=en) | [SpanGarden](https://github.com/mockingbird777/spangarden) | [Trace the retries ↗](https://mockingbird777.github.io/spangarden/) | [追踪调用重试](https://github.com/mockingbird777/spangarden/blob/main/README.zh-CN.md) |
+| [Map dependencies](https://mockingbird777.github.io/?tool=archlens&lang=en) | [ArchLens](https://github.com/mockingbird777/archlens) | [Explore the dependency map ↗](https://mockingbird777.github.io/archlens/) | [查看代码依赖](https://github.com/mockingbird777/archlens/blob/main/README.zh-CN.md) |
+| [Investigate logs](https://mockingbird777.github.io/?tool=logloom&lang=en) | [LogLoom](https://github.com/mockingbird777/logloom) | [Explore the incident ↗](https://mockingbird777.github.io/logloom/) | [排查日志异常](https://github.com/mockingbird777/logloom/blob/main/README.zh-CN.md) |
+| [Compare OpenAPI specs](https://mockingbird777.github.io/?tool=specsentinel&lang=en) | [SpecSentinel](https://github.com/mockingbird777/specsentinel) | [Inspect the contract diff ↗](https://mockingbird777.github.io/specsentinel/) | [比较 API 变更](https://github.com/mockingbird777/specsentinel/blob/main/README.zh-CN.md) |
+| [Find skills & MCP tools](https://mockingbird777.github.io/?tool=task2tool&lang=en) | [Task2Tool](https://github.com/mockingbird777/task2tool) | [Try the search lab ↗](https://mockingbird777.github.io/task2tool/) | [查找 MCP 工具](https://github.com/mockingbird777/task2tool/blob/main/README.zh-CN.md) |
 
-**[HookTripwire](https://github.com/mockingbird777/hooktripwire)** statically audits agent hooks, then HookGraph connects configuration to provable repository-local scripts and their findings—without executing a scanned command or uploading your configuration.
+## Reproduce a sample
 
-```bash
-npx --yes github:mockingbird777/hooktripwire#v0.3.0 .claude .cursor .github/workflows --map-hooks
-```
+Use Node.js 20 or newer, npm and Git. Each command includes sample data and can run in an empty directory. The first run downloads the tool. ArchLens uses the demo on the main branch and writes `archlens-demo.html` in the current directory. The other examples use release tags and print results to the terminal.
 
-[**Open the interactive security lab →**](https://mockingbird777.github.io/hooktripwire/) · [Read the threat model](https://github.com/mockingbird777/hooktripwire#security-model) · [☆ Star HookTripwire](https://github.com/mockingbird777/hooktripwire)
-
-## Pick the tool for the question you have
-
-| I need to… | Start with | Result |
-|---|---|---|
-| review AI-agent hooks before they run | [HookTripwire](https://github.com/mockingbird777/hooktripwire) | terminal, JSON, SARIF, or HTML security findings |
-| inspect which failed retries have recovery evidence | [SpanGarden](https://github.com/mockingbird777/spangarden) | a high-confidence Recovery Ledger with timing and usage evidence |
-| estimate the blast radius of an edited file | [ArchLens](https://github.com/mockingbird777/archlens) | affected importers and bounded shortest-path witnesses |
-| find events that tend to precede a failure | [LogLoom](https://github.com/mockingbird777/logloom) | bounded precursor candidates with support, lift, and timing |
-| catch API access being silently broadened | [SpecSentinel](https://github.com/mockingbird777/specsentinel) | security alternatives and OAuth scope changes in every report |
-| assemble complementary agent capabilities | [Task2Tool](https://github.com/mockingbird777/task2tool) | marginal lexical coverage and explicit uncovered task terms |
-
-## Open-source projects
-
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <h3><a href="https://github.com/mockingbird777/archlens">ArchLens</a></h3>
-      <p>Trace reverse change impact from edited files to affected importers, with deterministic shortest witnesses, explicit safety limits, and unmatched-input disclosure.</p>
-      <p><code>npx --yes github:mockingbird777/archlens#v0.3.0 . --impact src/core.ts -o report.html</code></p>
-      <a href="https://mockingbird777.github.io/archlens/">Live report ↗</a> · <a href="https://github.com/mockingbird777/archlens">Source / star</a>
-    </td>
-    <td width="33%" valign="top">
-      <h3><a href="https://github.com/mockingbird777/logloom">LogLoom</a></h3>
-      <p>Surface candidate failure precursors from already-redacted, same-service event sequences, ranked by support and lift and clearly labeled as association—not causality.</p>
-      <p><code>npx --yes github:mockingbird777/logloom#v0.3.0 analyze app.log --precursors --html report.html</code></p>
-      <a href="https://mockingbird777.github.io/logloom/">Live report ↗</a> · <a href="https://github.com/mockingbird777/logloom">Source / star</a>
-    </td>
-    <td width="33%" valign="top">
-      <h3><a href="https://github.com/mockingbird777/specsentinel">SpecSentinel</a></h3>
-      <p>Catch breaking changes and declared access broadening: anonymous alternatives, removed OAuth/OpenID scopes, and newly added weaker security choices.</p>
-      <p><code>npx --yes github:mockingbird777/specsentinel#v0.3.0 old.yaml new.yaml</code></p>
-      <a href="https://mockingbird777.github.io/specsentinel/">Live report ↗</a> · <a href="https://github.com/mockingbird777/specsentinel">Source / star</a>
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" valign="top">
-      <h3><a href="https://github.com/mockingbird777/task2tool">Task2Tool</a></h3>
-      <p>Compose complementary skills, prompts, MCP servers, and agents by marginal lexical coverage—then expose exactly which task terms remain uncovered.</p>
-      <p><code>npx --yes github:mockingbird777/task2tool#v0.3.0 compose "review and test this PR" --root ./agents</code></p>
-      <a href="https://mockingbird777.github.io/task2tool/">Live composer ↗</a> · <a href="https://github.com/mockingbird777/task2tool">Source / star</a>
-    </td>
-    <td width="33%" valign="top">
-      <h3><a href="https://github.com/mockingbird777/hooktripwire">HookTripwire</a></h3>
-      <p>HookGraph traces statically provable local references from agent hook configuration to scripts and findings, with bounded traversal and explicit unknown paths.</p>
-      <p><code>npx --yes github:mockingbird777/hooktripwire#v0.3.0 . --map-hooks</code></p>
-      <a href="https://mockingbird777.github.io/hooktripwire/">Security lab ↗</a> · <a href="https://github.com/mockingbird777/hooktripwire">Source / star</a>
-    </td>
-    <td width="33%" valign="top">
-      <h3><a href="https://github.com/mockingbird777/spangarden">SpanGarden</a></h3>
-      <p>Recovery Ledger identifies only high-confidence serial retries that end in a non-error span, preserving auditable attempt IDs, timing, tokens, and local cost evidence.</p>
-      <p><code>npx --yes github:mockingbird777/spangarden#v0.2.0 --demo</code></p>
-      <a href="https://mockingbird777.github.io/spangarden/">Live trace ↗</a> · <a href="https://github.com/mockingbird777/spangarden">Source / star</a>
-    </td>
-  </tr>
-</table>
-
-## What I optimize for
-
-- **Local-first analysis.** Analyzed code, logs, traces, and API contracts are not uploaded to a hosted backend.
-- **Fast time to value.** Every project has a useful one-command path and realistic examples.
-- **Automation without lock-in.** Stable JSON output, meaningful exit codes, and CI-ready workflows.
-- **Agentic systems with guardrails.** Discover only what a task needs, inspect what automation may do, and explain what a run actually did.
-- **Trustworthy internals.** Deterministic algorithms, documented trade-offs, tests, and no mystery cloud service.
-
-## The sixty-second tour
+### HookTripwire
 
 ```bash
-# Map dependencies and cycles in the current repository
-npx --yes github:mockingbird777/archlens#v0.3.0 . --impact src --output archlens-report.html
-
-# Investigate a production log without uploading it
-npx --yes github:mockingbird777/logloom#v0.3.0 analyze ./app.ndjson --precursors --html incident-report.html
-
-# Protect an API contract in CI
-npx --yes github:mockingbird777/specsentinel#v0.3.0 ./openapi.base.yaml ./openapi.next.yaml --format sarif
-
-# Find the smallest useful set of agent capabilities for a task
-npx --yes github:mockingbird777/task2tool#v0.3.0 compose "review and test a pull request" --root ./agents
-
-# Audit AI-agent hooks before they execute
-npx --yes github:mockingbird777/hooktripwire#v0.3.0 .claude .cursor .github/workflows --map-hooks
-
-# Investigate an agent trace locally
-npx --yes github:mockingbird777/spangarden#v0.2.0 ./trace.json --format html --output trace-report.html
+npx --yes github:mockingbird777/hooktripwire#v0.3.0 --demo --map-hooks --fail-on none
 ```
 
-Each repository includes examples, architecture notes, a security policy, contribution guidance, and a public roadmap. If a tool saves you time, a star helps more developers discover it. Bug reports and focused pull requests are very welcome.
+7 findings, including 3 critical.
 
-<p align="center">
-  <sub>Local-first by design · Open source under the MIT License</sub>
-</p>
+### SpanGarden
+
+```bash
+npx --yes github:mockingbird777/spangarden#v0.2.0 --demo
+```
+
+Two failures followed by recovery in 680 ms.
+
+### ArchLens
+
+```bash
+npx --yes github:mockingbird777/archlens#main --demo
+```
+
+7 files, 6 dependencies, 2 cycles.
+
+### LogLoom
+
+```bash
+npx --yes github:mockingbird777/logloom#v0.3.0 demo --precursors
+```
+
+19 events, 6 errors, 2 anomalies.
+
+### SpecSentinel
+
+```bash
+npx --yes github:mockingbird777/specsentinel#v0.3.0 demo
+```
+
+17 changes, including 2 critical.
+
+### Task2Tool
+
+```bash
+npx --yes github:mockingbird777/task2tool#v0.3.0 demo
+```
+
+2 matches across 8 resources.
+
+## Work on this site
+
+The site is a static page with no build step. To preview it, run the following command from the repository root and open [localhost](http://localhost:8000/).
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+- Edit [docs/index.html](docs/index.html) to update the English and Chinese text, task buttons, examples or links. Keep the command and its expected result in sync with the linked version.
+- Check a [direct link in Chinese](https://mockingbird777.github.io/?tool=archlens&lang=zh) after refreshing. Test all six task buttons, the language switch and the copy button on desktop and mobile.
+- Keep the public demo URLs in [docs/sitemap.xml](docs/sitemap.xml) and the project list in the page metadata up to date. The [Pages workflow](.github/workflows/pages.yml) deploys changes to the site from `main`.
+
+If a tool helped you, star its repository so you can find it again. Please report tool-specific issues there with a small, redacted example.
+
+[MIT license](LICENSE)
