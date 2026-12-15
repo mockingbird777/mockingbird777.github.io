@@ -173,6 +173,24 @@
       #choose > [aria-live] { grid-column: auto / -1; }
       #choose > .tasks[hidden] + div { grid-column: 1 / -1; }
       .panel, .tasks, .task { min-width: 0; }
+      .tool-row { gap: .25rem .7rem; flex-wrap: wrap; }
+      .tool-row .eyebrow { letter-spacing: .035em; }
+      .share {
+        display: inline-flex; align-items: center; gap: .4rem; padding: .5rem 0 .5rem .25rem; border: none;
+        color: #c2d5e6; font-size: .85rem; font-weight: 620; background: none;
+      }
+      .share:hover, .share[data-done] { color: var(--mint); }
+      .share .done, .share[data-done] .label { display: none; }
+      .share[data-done] .done { display: inline; }
+      .share-url { width: 100%; margin-block: .3rem; border: 1px solid var(--line); border-radius: .55rem; padding: .6rem; font: .85rem var(--mono); background: #07121f; color: var(--ink); }
+      .repo-link { font-size: .88rem; }
+      .star { color: #f8ce72; font-size: 1.12rem; }
+      @media (max-width: 410px) {
+        .tool-row .eyebrow { font-size: .68rem; letter-spacing: 0; }
+        .share { font-size: .79rem; }
+        .actions .go { width: 100%; }
+        .actions { justify-content: space-between; }
+      }
     </style>
   </head>
 
@@ -220,12 +238,20 @@
         </div>
         <div aria-live="polite" aria-relevant="additions text">
           <article class="panel" id="sample-hooktripwire" aria-labelledby="question-hooktripwire">
-            <div class="eyebrow" translate="no">HookTripwire &nbsp; / &nbsp; v0.3.0</div>
+            <div class="row tool-row">
+              <div class="eyebrow" translate="no">HookTripwire &nbsp; / &nbsp; v0.3.0</div>
+              <button class="share" hidden aria-live="polite">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 15 6-6 M6 12l-1 1a4.25 4.25 0 0 0 6 6l2-2 M18 12l1-1a4.25 4.25 0 0 0-6-6l-2 2"/></svg>
+                <span class="label"><span lang="en">Copy link</span><span lang="zh-CN">复制分享链接</span></span>
+                <span class="done"><span lang="en">Link copied</span><span lang="zh-CN">链接已复制</span></span>
+              </button>
+            </div>
+            <input class="share-url" readonly hidden />
             <h2 id="question-hooktripwire"><span lang="en">What runs before a commit?</span><span lang="zh-CN">提交代码前会运行什么？</span></h2>
             <p class="summary"><span lang="en">Follow Claude Code, Cursor and VS Code hooks to the scripts they reference. HookTripwire reads commands without running them.</span><span lang="zh-CN">从 Claude Code、Cursor 和 VS Code 配置追踪脚本引用。HookTripwire 只读取命令文本，不会执行它们。</span></p>
             <div class="actions">
               <a class="go" href="https://mockingbird777.github.io/hooktripwire/"><span lang="en">Open browser demo ↗</span><span lang="zh-CN">打开在线演示 ↗</span></a>
-              <a href="https://github.com/mockingbird777/hooktripwire">GitHub ↗</a>
+              <a class="repo-link" href="https://github.com/mockingbird777/hooktripwire"><span class="star" aria-hidden="true">☆</span> <span lang="en">Star on GitHub ↗</span><span lang="zh-CN">去 GitHub 点 Star ↗</span></a>
               <a href="https://github.com/mockingbird777/hooktripwire/blob/main/README.zh-CN.md" lang="zh-CN">中文指南</a>
             </div>
             <div class="output">
@@ -244,12 +270,20 @@
             <p class="sub" role="status"><span class="requirements"><span lang="en">Requires Node.js 20+, npm and Git. The first run downloads the tool.</span><span lang="zh-CN">需安装 Node.js 20 或更新版本、npm 和 Git，首次运行会联网下载工具。</span></span><span class="feedback success"><span lang="en">Command copied. Paste it in your terminal.</span><span lang="zh-CN">命令已复制，可粘贴到终端。</span></span><span class="feedback manual"><span lang="en">Select and copy the command above.</span><span lang="zh-CN">请手动复制上方命令。</span></span></p>
           </article>
           <article class="panel" id="sample-spangarden" aria-labelledby="question-spangarden" hidden>
-            <div class="eyebrow" translate="no">SpanGarden &nbsp; / &nbsp; v0.2.0</div>
+            <div class="row tool-row">
+              <div class="eyebrow" translate="no">SpanGarden &nbsp; / &nbsp; v0.2.0</div>
+              <button class="share" hidden aria-live="polite">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 15 6-6 M6 12l-1 1a4.25 4.25 0 0 0 6 6l2-2 M18 12l1-1a4.25 4.25 0 0 0-6-6l-2 2"/></svg>
+                <span class="label"><span lang="en">Copy link</span><span lang="zh-CN">复制分享链接</span></span>
+                <span class="done"><span lang="en">Link copied</span><span lang="zh-CN">链接已复制</span></span>
+              </button>
+            </div>
+            <input class="share-url" readonly hidden />
             <h2 id="question-spangarden"><span lang="en">Did the failed call recover?</span><span lang="zh-CN">失败的调用恢复了吗？</span></h2>
             <p class="summary"><span lang="en">Read OpenTelemetry and AI agent traces locally. See how retries, overlapping spans and token usage contribute to a slow run.</span><span lang="zh-CN">在本机查看 OpenTelemetry 和智能体调用链，分析重试、重叠调用和令牌用量。</span></p>
             <div class="actions">
               <a class="go" href="https://mockingbird777.github.io/spangarden/"><span lang="en">Open browser demo ↗</span><span lang="zh-CN">打开在线演示 ↗</span></a>
-              <a href="https://github.com/mockingbird777/spangarden">GitHub ↗</a>
+              <a class="repo-link" href="https://github.com/mockingbird777/spangarden"><span class="star" aria-hidden="true">☆</span> <span lang="en">Star on GitHub ↗</span><span lang="zh-CN">去 GitHub 点 Star ↗</span></a>
               <a href="https://github.com/mockingbird777/spangarden/blob/main/README.zh-CN.md" lang="zh-CN">中文指南</a>
             </div>
             <div class="output">
@@ -268,12 +302,20 @@
             <p class="sub" role="status"><span class="requirements"><span lang="en">Requires Node.js 20+, npm and Git. The first run downloads the tool.</span><span lang="zh-CN">需安装 Node.js 20 或更新版本、npm 和 Git，首次运行会联网下载工具。</span></span><span class="feedback success"><span lang="en">Command copied. Paste it in your terminal.</span><span lang="zh-CN">命令已复制，可粘贴到终端。</span></span><span class="feedback manual"><span lang="en">Select and copy the command above.</span><span lang="zh-CN">请手动复制上方命令。</span></span></p>
           </article>
           <article class="panel" id="sample-archlens" aria-labelledby="question-archlens" hidden>
-            <div class="eyebrow" translate="no">ArchLens &nbsp; / &nbsp; main</div>
+            <div class="row tool-row">
+              <div class="eyebrow" translate="no">ArchLens &nbsp; / &nbsp; main</div>
+              <button class="share" hidden aria-live="polite">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 15 6-6 M6 12l-1 1a4.25 4.25 0 0 0 6 6l2-2 M18 12l1-1a4.25 4.25 0 0 0-6-6l-2 2"/></svg>
+                <span class="label"><span lang="en">Copy link</span><span lang="zh-CN">复制分享链接</span></span>
+                <span class="done"><span lang="en">Link copied</span><span lang="zh-CN">链接已复制</span></span>
+              </button>
+            </div>
+            <input class="share-url" readonly hidden />
             <h2 id="question-archlens"><span lang="en">Which files depend on my change?</span><span lang="zh-CN">改动会影响哪些文件？</span></h2>
             <p class="summary"><span lang="en">Find circular imports and trace a changed module back to its importers across JavaScript, TypeScript, Python and Go.</span><span lang="zh-CN">在 JavaScript、TypeScript、Python 和 Go 项目中识别循环依赖，沿引用路径找出受改动影响的文件。</span></p>
             <div class="actions">
               <a class="go" href="https://mockingbird777.github.io/archlens/"><span lang="en">Open browser demo ↗</span><span lang="zh-CN">打开在线演示 ↗</span></a>
-              <a href="https://github.com/mockingbird777/archlens">GitHub ↗</a>
+              <a class="repo-link" href="https://github.com/mockingbird777/archlens"><span class="star" aria-hidden="true">☆</span> <span lang="en">Star on GitHub ↗</span><span lang="zh-CN">去 GitHub 点 Star ↗</span></a>
               <a href="https://github.com/mockingbird777/archlens/blob/main/README.zh-CN.md" lang="zh-CN">中文指南</a>
             </div>
             <div class="output">
@@ -292,12 +334,20 @@
             <p class="sub" role="status"><span class="requirements"><span lang="en">Requires Node.js 20+, npm and Git. The first run downloads the tool.</span><span lang="zh-CN">需安装 Node.js 20 或更新版本、npm 和 Git，首次运行会联网下载工具。</span></span><span class="feedback success"><span lang="en">Command copied. Paste it in your terminal.</span><span lang="zh-CN">命令已复制，可粘贴到终端。</span></span><span class="feedback manual"><span lang="en">Select and copy the command above.</span><span lang="zh-CN">请手动复制上方命令。</span></span></p>
           </article>
           <article class="panel" id="sample-logloom" aria-labelledby="question-logloom" hidden>
-            <div class="eyebrow" translate="no">LogLoom &nbsp; / &nbsp; v0.3.0</div>
+            <div class="row tool-row">
+              <div class="eyebrow" translate="no">LogLoom &nbsp; / &nbsp; v0.3.0</div>
+              <button class="share" hidden aria-live="polite">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 15 6-6 M6 12l-1 1a4.25 4.25 0 0 0 6 6l2-2 M18 12l1-1a4.25 4.25 0 0 0-6-6l-2 2"/></svg>
+                <span class="label"><span lang="en">Copy link</span><span lang="zh-CN">复制分享链接</span></span>
+                <span class="done"><span lang="en">Link copied</span><span lang="zh-CN">链接已复制</span></span>
+              </button>
+            </div>
+            <input class="share-url" readonly hidden />
             <h2 id="question-logloom"><span lang="en">What happened before the errors?</span><span lang="zh-CN">报错前发生了什么？</span></h2>
             <p class="summary"><span lang="en">Group recurring messages and find error bursts and latency spikes in NDJSON, logfmt and plain text logs.</span><span lang="zh-CN">对 NDJSON、logfmt 和纯文本日志中的重复消息分组，找出错误集中出现和延迟飙升的时段。</span></p>
             <div class="actions">
               <a class="go" href="https://mockingbird777.github.io/logloom/"><span lang="en">Open browser demo ↗</span><span lang="zh-CN">打开在线演示 ↗</span></a>
-              <a href="https://github.com/mockingbird777/logloom">GitHub ↗</a>
+              <a class="repo-link" href="https://github.com/mockingbird777/logloom"><span class="star" aria-hidden="true">☆</span> <span lang="en">Star on GitHub ↗</span><span lang="zh-CN">去 GitHub 点 Star ↗</span></a>
               <a href="https://github.com/mockingbird777/logloom/blob/main/README.zh-CN.md" lang="zh-CN">中文指南</a>
             </div>
             <div class="output">
@@ -316,12 +366,20 @@
             <p class="sub" role="status"><span class="requirements"><span lang="en">Requires Node.js 20+, npm and Git. The first run downloads the tool.</span><span lang="zh-CN">需安装 Node.js 20 或更新版本、npm 和 Git，首次运行会联网下载工具。</span></span><span class="feedback success"><span lang="en">Command copied. Paste it in your terminal.</span><span lang="zh-CN">命令已复制，可粘贴到终端。</span></span><span class="feedback manual"><span lang="en">Select and copy the command above.</span><span lang="zh-CN">请手动复制上方命令。</span></span></p>
           </article>
           <article class="panel" id="sample-specsentinel" aria-labelledby="question-specsentinel" hidden>
-            <div class="eyebrow" translate="no">SpecSentinel &nbsp; / &nbsp; v0.3.0</div>
+            <div class="row tool-row">
+              <div class="eyebrow" translate="no">SpecSentinel &nbsp; / &nbsp; v0.3.0</div>
+              <button class="share" hidden aria-live="polite">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 15 6-6 M6 12l-1 1a4.25 4.25 0 0 0 6 6l2-2 M18 12l1-1a4.25 4.25 0 0 0-6-6l-2 2"/></svg>
+                <span class="label"><span lang="en">Copy link</span><span lang="zh-CN">复制分享链接</span></span>
+                <span class="done"><span lang="en">Link copied</span><span lang="zh-CN">链接已复制</span></span>
+              </button>
+            </div>
+            <input class="share-url" readonly hidden />
             <h2 id="question-specsentinel"><span lang="en">Will this change break a client?</span><span lang="zh-CN">接口变更会影响客户端吗？</span></h2>
             <p class="summary"><span lang="en">Compare OpenAPI 3.x contracts for removed endpoints, incompatible schemas and changes to authentication or OAuth scopes.</span><span lang="zh-CN">比较两份 OpenAPI 3.x 文档，检查接口删除、数据结构不兼容和认证要求或 OAuth 权限范围的变化。</span></p>
             <div class="actions">
               <a class="go" href="https://mockingbird777.github.io/specsentinel/"><span lang="en">Open browser demo ↗</span><span lang="zh-CN">打开在线演示 ↗</span></a>
-              <a href="https://github.com/mockingbird777/specsentinel">GitHub ↗</a>
+              <a class="repo-link" href="https://github.com/mockingbird777/specsentinel"><span class="star" aria-hidden="true">☆</span> <span lang="en">Star on GitHub ↗</span><span lang="zh-CN">去 GitHub 点 Star ↗</span></a>
               <a href="https://github.com/mockingbird777/specsentinel/blob/main/README.zh-CN.md" lang="zh-CN">中文指南</a>
             </div>
             <div class="output">
@@ -340,12 +398,20 @@
             <p class="sub" role="status"><span class="requirements"><span lang="en">Requires Node.js 20+, npm and Git. The first run downloads the tool.</span><span lang="zh-CN">需安装 Node.js 20 或更新版本、npm 和 Git，首次运行会联网下载工具。</span></span><span class="feedback success"><span lang="en">Command copied. Paste it in your terminal.</span><span lang="zh-CN">命令已复制，可粘贴到终端。</span></span><span class="feedback manual"><span lang="en">Select and copy the command above.</span><span lang="zh-CN">请手动复制上方命令。</span></span></p>
           </article>
           <article class="panel" id="sample-task2tool" aria-labelledby="question-task2tool" hidden>
-            <div class="eyebrow" translate="no">Task2Tool &nbsp; / &nbsp; v0.3.0</div>
+            <div class="row tool-row">
+              <div class="eyebrow" translate="no">Task2Tool &nbsp; / &nbsp; v0.3.0</div>
+              <button class="share" hidden aria-live="polite">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 15 6-6 M6 12l-1 1a4.25 4.25 0 0 0 6 6l2-2 M18 12l1-1a4.25 4.25 0 0 0-6-6l-2 2"/></svg>
+                <span class="label"><span lang="en">Copy link</span><span lang="zh-CN">复制分享链接</span></span>
+                <span class="done"><span lang="en">Link copied</span><span lang="zh-CN">链接已复制</span></span>
+              </button>
+            </div>
+            <input class="share-url" readonly hidden />
             <h2 id="question-task2tool"><span lang="en">Which tools fit this task?</span><span lang="zh-CN">哪些工具适合当前任务？</span></h2>
             <p class="summary"><span lang="en">Search local AI skills, prompts and MCP servers. See what each match covers without starting a server or calling a model.</span><span lang="zh-CN">在本机检索技能、提示词和 MCP 服务，查看每个候选项覆盖的任务，无需启动服务或调用模型。</span></p>
             <div class="actions">
               <a class="go" href="https://mockingbird777.github.io/task2tool/"><span lang="en">Open browser demo ↗</span><span lang="zh-CN">打开在线演示 ↗</span></a>
-              <a href="https://github.com/mockingbird777/task2tool">GitHub ↗</a>
+              <a class="repo-link" href="https://github.com/mockingbird777/task2tool"><span class="star" aria-hidden="true">☆</span> <span lang="en">Star on GitHub ↗</span><span lang="zh-CN">去 GitHub 点 Star ↗</span></a>
               <a href="https://github.com/mockingbird777/task2tool/blob/main/README.zh-CN.md" lang="zh-CN">中文指南</a>
             </div>
             <div class="output">
@@ -444,12 +510,14 @@
         function update(share = true) {
           document.documentElement.lang = chinese ? "zh-CN" : "en";
           language.textContent = chinese ? "English" : "中文";
-          document.title = current.querySelector("small").textContent + (chinese ? " · 开源开发工具" : " · Local developer tools") + " · mockingbird777";
+          if (share || initial) document.title = current.querySelector("small").textContent + (chinese ? " · 开源开发工具" : " · Local developer tools") + " · mockingbird777";
           for (const button of buttons) {
             const active = button === current;
             button.setAttribute("aria-pressed", String(active));
             byId(button.getAttribute("aria-controls")).hidden = !active;
           }
+          for (const field of document.querySelectorAll(".share-url")) field.hidden = true;
+          for (const control of document.querySelectorAll(".share")) delete control.dataset.done;
           if (share) {
             const next = new URL(window.location.href);
             next.searchParams.set("tool", current.dataset.tool);
@@ -462,6 +530,29 @@
           button.addEventListener("click", () => { current = button; update(); });
         }
         language.addEventListener("click", () => { chinese = !chinese; update(); });
+        for (const share of document.querySelectorAll(".share")) {
+          const field = share.closest("article").querySelector(".share-url");
+          let revert;
+          share.addEventListener("click", async () => {
+            const link = new URL(document.querySelector('link[rel="canonical"]').href);
+            link.searchParams.set("tool", current.dataset.tool);
+            link.searchParams.set("lang", chinese ? "zh" : "en");
+            clearTimeout(revert);
+            field.hidden = true;
+            try {
+              await navigator.clipboard.writeText(link.href);
+              share.dataset.done = "";
+              revert = setTimeout(() => { delete share.dataset.done; }, 2800);
+            } catch {
+              delete share.dataset.done;
+              field.setAttribute("aria-label", chinese ? "手动复制分享链接" : "Select and copy this link");
+              field.value = link.href;
+              field.hidden = false;
+              field.select();
+            }
+          });
+          share.hidden = false;
+        }
         for (const button of document.querySelectorAll(".copy")) {
           const code = button.previousElementSibling;
           const status = button.closest("article").querySelector("[role=status]");
