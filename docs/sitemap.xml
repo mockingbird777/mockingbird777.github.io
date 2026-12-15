@@ -2,8 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mockingbird777.github.io/</loc>
-    <lastmod>2026-07-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://mockingbird777.github.io/hooktripwire/</loc>
+  </url>
+  <url>
+    <loc>https://mockingbird777.github.io/spangarden/</loc>
+  </url>
+  <url>
+    <loc>https://mockingbird777.github.io/archlens/</loc>
+  </url>
+  <url>
+    <loc>https://mockingbird777.github.io/logloom/</loc>
+  </url>
+  <url>
+    <loc>https://mockingbird777.github.io/specsentinel/</loc>
+  </url>
+  <url>
+    <loc>https://mockingbird777.github.io/task2tool/</loc>
   </url>
 </urlset>
